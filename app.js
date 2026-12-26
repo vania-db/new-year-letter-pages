@@ -1,7 +1,6 @@
 import * as THREE from "./three.module.js";
 import { I18N } from "./i18n.js";
 
-
 const MAX_NAME = 80;
 const MAX_CODE = 32;
 const MAX_WORD = 30;
@@ -19,295 +18,11 @@ const currEl = document.getElementById("curr-year");
 if (prevEl) prevEl.textContent = String(currentCalendarYear - 1);
 if (currEl) currEl.textContent = String(currentCalendarYear);
 
-
-const I18N = {
-  es: {
-    navHome: "Menú principal",
-    navCreate: "Crear carta",
-    navHaveCode: "Tengo un código",
-    langLabel: "Traduction:",
-    calmOff: "✨ Modo calma OFF",
-    calmOn: "🌿 Modo calma ON",
-    musicOn: "🔊 Música ON",
-    musicOff: "🔇 Música OFF",
-    badgeTag: "✦ CÁPSULA DE AÑO NUEVO 3D",
-    title: "Carta de Año Nuevo",
-    subtitle: "Crea una carta simple o una doble carta giratoria (Balance + Brindis) con código secreto y PDF editorial.",
-    modeSimple: "Carta simple",
-    modeDouble: "Doble carta giratoria",
-    labelTo: "Para",
-    labelFrom: "De parte de",
-    labelCode: "Código secreto",
-    codeExample: "Ejemplo: aniversario, fecha especial, apodo, etc.",
-    labelYear: "Año en las esferas 3D",
-    labelUnlockDate: "Abrir a partir de (opcional)",
-    labelWordYear: "Palabra del año (opcional)",
-    labelInspiration: "Inspiración inicial",
-    optScratch: "Escribir desde cero",
-    optGratitude: "Gratitud por el año",
-    optGoals: "Propósitos compartidos",
-    optDistance: "Reencuentro a distancia",
-    labelMessageSimple: "Mensaje de Año Nuevo",
-    labelMessageBalance: "1. Balance del año",
-    labelMessageToast: "2. Brindis y deseos para el nuevo año",
-    shortcut: "Atajo: Ctrl/Cmd + Enter",
-    clearDraft: "Limpiar borrador",
-    btnGenerate: "Generar enlace de cápsula",
-    btnDemo: "🎯 Probar carta demo",
-    shareHeading: "Enlace listo para compartir",
-    shareNoteLabel: "Nota previa al compartir",
-    defaultShareNote: "Feliz Año Nuevo, ten un pequeño detalle ✨",
-    btnCopyLink: "Copiar enlace",
-    btnCopyCode: "Copiar código",
-    btnShareNative: "Compartir",
-    shareEmail: "Correo",
-    copiedLink: "¡Enlace copiado!",
-    copiedCode: "¡Código copiado!",
-    urlLongWarn: "Enlace largo: si falla al enviarlo por redes, acorta un poco el texto.",
-    lockedTitle: "Cápsula Sellada",
-    lockedSubtitle: "Introduce el código secreto para abrir la carta.",
-    dateLockedPrefix: "Esta cápsula está pensada para abrirse el",
-    btnUnlock: "Validar código",
-    btnPreviewBypass: "Abrir en modo vista previa",
-    wrongCode: "Código incorrecto. Inténtalo de nuevo.",
-    tabBalance: "1. Balance",
-    tabToast: "2. Brindis",
-    btnFlip: "↻ Girar carta",
-    toastHeading: "Deseos para el nuevo año",
-    salutationPrefix: "Para",
-    closingText: "Con cariño,",
-    saveWarning: "No olvides guardar esta cápsula en PDF si deseas conservarla.",
-    btnPreviewPdf: "Vista previa PDF",
-    btnPrintPdf: "Guardar en PDF / Imprimir",
-    pdfModalTitle: "Vista previa editorial del PDF",
-    wordLinePrefix: "Palabra del año:",
-    createdBy: "Creado por",
-    placeholderTo: "Ej. Sofía",
-    placeholderFrom: "Ej. Vania",
-    placeholderCode: "Ej. aniversario",
-    placeholderWord: "Ej. Claridad",
-    placeholderMsg: "Escribe aquí tu mensaje de Año Nuevo...",
-    placeholderToast: "Escribe aquí tus deseos y brindis...",
-    demoHint: "Modo demo · Código secreto: BRINDIS27",
-    templates: {
-      gratitud: {
-        main: "Gracias por haber compartido este año conmigo. Entre aprendizajes, retos y momentos sencillos, tu compañía hizo una gran diferencia.",
-        toast: "Brindo por un nuevo año lleno de salud, calma y nuevos recuerdos juntos."
-      },
-      propositos: {
-        main: "Cerrar este ciclo me recuerda todo lo que somos capaces de construir paso a paso.",
-        toast: "Que el nuevo año nos encuentre cumpliendo metas con alegría, paciencia y mucha inspiración."
-      },
-      distancia: {
-        main: "Aunque la distancia nos haya separado este año, siempre estuviste muy presente en mis pensamientos y buenos deseos.",
-        toast: "Brindo por el próximo abrazo y por todo lo bonito que nos espera en este nuevo comienzo."
-      }
-    },
-    demo: {
-      mode: "double",
-      year: nextCalendarYear,
-      word: "Claridad",
-      to: "Visitante",
-      from: "Vania DB",
-      code: "BRINDIS27",
-      msg: "Esta es una cápsula de demostración de Año Nuevo. Aquí va el balance de lo vivido en el año que termina.",
-      toast: "¡Feliz Año Nuevo! Pulsa «Vista previa PDF» para ver el formato editorial limpio sin emojis ni código técnico."
-    }
-  },
-  fr: {
-    navHome: "Menu principal",
-    navCreate: "Créer une lettre",
-    navHaveCode: "J'ai un code",
-    langLabel: "Traduction :",
-    calmOff: "✨ Mode calme OFF",
-    calmOn: "🌿 Mode calme ON",
-    musicOn: "🔊 Musique ON",
-    musicOff: "🔇 Musique OFF",
-    badgeTag: "✦ CAPSULE DU NOUVEL AN 3D",
-    title: "Lettre du Nouvel An",
-    subtitle: "Créez une lettre simple ou une double lettre pivotante (Bilan + Toast) avec code secret et PDF éditorial.",
-    modeSimple: "Lettre simple",
-    modeDouble: "Double lettre pivotante",
-    labelTo: "Pour",
-    labelFrom: "De la part de",
-    labelCode: "Code secret",
-    codeExample: "Exemple : anniversaire, date spéciale, surnom, etc.",
-    labelYear: "Année sur les boules 3D",
-    labelUnlockDate: "Ouvrir à partir du (optionnel)",
-    labelWordYear: "Mot de l'année (optionnel)",
-    labelInspiration: "Inspiration initiale",
-    optScratch: "Écrire depuis zéro",
-    optGratitude: "Gratitude pour l'année",
-    optGoals: "Objectifs partagés",
-    optDistance: "Retrouvailles à distance",
-    labelMessageSimple: "Message du Nouvel An",
-    labelMessageBalance: "1. Bilan de l'année",
-    labelMessageToast: "2. Toast et vœux pour la nouvelle année",
-    shortcut: "Raccourci : Ctrl/Cmd + Entrée",
-    clearDraft: "Effacer le brouillon",
-    btnGenerate: "Générer le lien de la capsule",
-    btnDemo: "🎯 Tester la démo",
-    shareHeading: "Lien prêt à partager",
-    shareNoteLabel: "Note avant le partage",
-    defaultShareNote: "Bonne année, voici une petite attention ✨",
-    btnCopyLink: "Copier le lien",
-    btnCopyCode: "Copier le code",
-    btnShareNative: "Partager",
-    shareEmail: "E-mail",
-    copiedLink: "Lien copié !",
-    copiedCode: "Code copié !",
-    urlLongWarn: "Lien long : raccourcissez légèrement le texte si le partage échoue.",
-    lockedTitle: "Capsule Scellée",
-    lockedSubtitle: "Saisissez le code secret pour ouvrir la lettre.",
-    dateLockedPrefix: "Cette capsule est prévue pour s'ouvrir le",
-    btnUnlock: "Valider le code",
-    btnPreviewBypass: "Ouvrir en mode aperçu",
-    wrongCode: "Code incorrect. Veuillez réessayer.",
-    tabBalance: "1. Bilan",
-    tabToast: "2. Toast",
-    btnFlip: "↻ Retourner la lettre",
-    toastHeading: "Vœux pour la nouvelle année",
-    salutationPrefix: "Pour",
-    closingText: "Avec affection,",
-    saveWarning: "N'oubliez pas d'enregistrer cette capsule en PDF pour la conserver.",
-    btnPreviewPdf: "Aperçu PDF",
-    btnPrintPdf: "Enregistrer en PDF / Imprimer",
-    pdfModalTitle: "Aperçu éditorial du PDF",
-    wordLinePrefix: "Mot de l'année :",
-    createdBy: "Créé par",
-    placeholderTo: "Ex. Sophie",
-    placeholderFrom: "Ex. Vania",
-    placeholderCode: "Ex. anniversaire",
-    placeholderWord: "Ex. Clarté",
-    placeholderMsg: "Écrivez ici votre message du Nouvel An...",
-    placeholderToast: "Écrivez ici vos vœux et votre toast...",
-    demoHint: "Mode démo · Code secret : BRINDIS27",
-    templates: {
-      gratitud: {
-        main: "Merci d'avoir partagé cette année avec moi. Entre apprentissages, défis et moments simples, ta présence a fait toute la différence.",
-        toast: "Je lève mon verre à une nouvelle année pleine de santé, de sérénité et de beaux souvenirs."
-      },
-      propositos: {
-        main: "Clôturer ce cycle me rappelle tout ce que nous sommes capables de construire pas à pas.",
-        toast: "Que cette nouvelle année nous voie réaliser nos projets avec joie et inspiration."
-      },
-      distancia: {
-        main: "Même à distance cette année, tu es resté(e) très présent(e) dans mes pensées et mes vœux.",
-        toast: "À nos prochaines retrouvailles et à tout le beau qui nous attend."
-      }
-    },
-    demo: {
-      mode: "double",
-      year: nextCalendarYear,
-      word: "Clarté",
-      to: "Visiteur",
-      from: "Vania DB",
-      code: "BRINDIS27",
-      msg: "Ceci est une capsule de démonstration du Nouvel An présentant le bilan de l'année écoulée.",
-      toast: "Bonne année ! Cliquez sur « Aperçu PDF » pour voir la mise en page éditoriale épurée."
-    }
-  },
-  en: {
-    navHome: "Main menu",
-    navCreate: "Create letter",
-    navHaveCode: "I have a code",
-    langLabel: "Traduction:",
-    calmOff: "✨ Calm mode OFF",
-    calmOn: "🌿 Calm mode ON",
-    musicOn: "🔊 Music ON",
-    musicOff: "🔇 Music OFF",
-    badgeTag: "✦ 3D NEW YEAR CAPSULE",
-    title: "New Year Letter",
-    subtitle: "Create a simple letter or a flippable double card (Review + Toast) with a secret code and editorial PDF.",
-    modeSimple: "Simple letter",
-    modeDouble: "Double flippable card",
-    labelTo: "To",
-    labelFrom: "From",
-    labelCode: "Secret code",
-    codeExample: "Example: anniversary, special date, nickname, etc.",
-    labelYear: "Year on 3D spheres",
-    labelUnlockDate: "Open starting from (optional)",
-    labelWordYear: "Word of the year (optional)",
-    labelInspiration: "Initial inspiration",
-    optScratch: "Start from scratch",
-    optGratitude: "Gratitude for the year",
-    optGoals: "Shared goals",
-    optDistance: "Reunion from afar",
-    labelMessageSimple: "New Year message",
-    labelMessageBalance: "1. Year in review",
-    labelMessageToast: "2. Toast and wishes for the new year",
-    shortcut: "Shortcut: Ctrl/Cmd + Enter",
-    clearDraft: "Clear draft",
-    btnGenerate: "Generate capsule link",
-    btnDemo: "🎯 Try demo letter",
-    shareHeading: "Link ready to share",
-    shareNoteLabel: "Note before sharing",
-    defaultShareNote: "Happy New Year, here is a little something ✨",
-    btnCopyLink: "Copy link",
-    btnCopyCode: "Copy code",
-    btnShareNative: "Share",
-    shareEmail: "Email",
-    copiedLink: "Link copied!",
-    copiedCode: "Code copied!",
-    urlLongWarn: "Long link: shorten the text slightly if social apps truncate it.",
-    lockedTitle: "Sealed Capsule",
-    lockedSubtitle: "Enter the secret code to open the letter.",
-    dateLockedPrefix: "This capsule is meant to open on",
-    btnUnlock: "Unlock letter",
-    btnPreviewBypass: "Open in preview mode",
-    wrongCode: "Incorrect code. Please try again.",
-    tabBalance: "1. Review",
-    tabToast: "2. Toast",
-    btnFlip: "↻ Flip card",
-    toastHeading: "Wishes for the new year",
-    salutationPrefix: "To",
-    closingText: "With love,",
-    saveWarning: "Don't forget to save this capsule as a PDF if you want to keep it.",
-    btnPreviewPdf: "PDF Preview",
-    btnPrintPdf: "Save as PDF / Print",
-    pdfModalTitle: "Editorial PDF Preview",
-    wordLinePrefix: "Word of the year:",
-    createdBy: "Created by",
-    placeholderTo: "e.g. Sophia",
-    placeholderFrom: "e.g. Vania",
-    placeholderCode: "e.g. anniversary",
-    placeholderWord: "e.g. Clarity",
-    placeholderMsg: "Write your New Year message here...",
-    placeholderToast: "Write your wishes and toast here...",
-    demoHint: "Demo mode · Secret code: BRINDIS27",
-    templates: {
-      gratitud: {
-        main: "Thank you for sharing this year with me. Between lessons, challenges, and simple moments, your presence made all the difference.",
-        toast: "Here is to a new year filled with health, calm, and new memories together."
-      },
-      propositos: {
-        main: "Closing this chapter reminds me of everything we can build step by step.",
-        toast: "May the new year find us reaching our goals with joy and inspiration."
-      },
-      distancia: {
-        main: "Even from afar this year, you were always close in my thoughts and good wishes.",
-        toast: "Cheers to our next reunion and everything bright ahead."
-      }
-    },
-    demo: {
-      mode: "double",
-      year: nextCalendarYear,
-      word: "Clarity",
-      to: "Visitor",
-      from: "Vania DB",
-      code: "BRINDIS27",
-      msg: "This is a New Year demo capsule showcasing the review of the closing year.",
-      toast: "Happy New Year! Click 'PDF Preview' to inspect the clean editorial print layout."
-    }
-  }
-};
-
 let currentLang = "es";
 let calmMode = false;
 let musicPlaying = false;
 let cardMode = "simple";
 let activeYear = nextCalendarYear;
-let updateYearTextures = () => {};
 
 function getInitialLang() {
   try {
@@ -326,8 +41,10 @@ function applyLanguage(lang, persist = true) {
   }
 
   const t = I18N[lang];
+  if (!t) return;
+
   const langLabel = document.getElementById("lang-label-text");
-  if (langLabel) langLabel.textContent = t.langLabel;
+  if (langLabel && t.langLabel) langLabel.textContent = t.langLabel;
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === lang);
@@ -354,7 +71,7 @@ function applyLanguage(lang, persist = true) {
 
   const setPh = (id, text) => {
     const el = document.getElementById(id);
-    if (el) el.placeholder = text;
+    if (el && text) el.placeholder = text;
   };
   setPh("recipient", t.placeholderTo);
   setPh("sender", t.placeholderFrom);
@@ -365,9 +82,14 @@ function applyLanguage(lang, persist = true) {
   setPh("code-input", t.labelCode);
 
   const shareNote = document.getElementById("share-note");
-  if (shareNote && !shareNote.dataset.edited) {
-    shareNote.value = t.defaultShareNote;
+  if (shareNote && !shareNote.dataset.edited && (t.defaultShareNote || t.note)) {
+    shareNote.value = t.defaultShareNote || t.note;
   }
+
+  const m1 = document.getElementById("medallion-year");
+  const m2 = document.getElementById("lock-medallion-year");
+  if (m1) m1.textContent = String(activeYear);
+  if (m2) m2.textContent = String(activeYear);
 }
 
 document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -379,7 +101,8 @@ if (calmBtn) {
   calmBtn.addEventListener("click", () => {
     calmMode = !calmMode;
     document.body.classList.toggle("calm-mode", calmMode);
-    calmBtn.textContent = calmMode ? I18N[currentLang].calmOn : I18N[currentLang].calmOff;
+    const t = I18N[currentLang] || I18N.es;
+    calmBtn.textContent = calmMode ? t.calmOn : t.calmOff;
     calmBtn.setAttribute("aria-pressed", String(calmMode));
   });
 }
@@ -392,69 +115,8 @@ document.getElementById("nav-code-btn")?.addEventListener("click", () => {
 });
 
 /* =========================================================
-   ESFERAS 3D COLGANTES CON AÑO DINÁMICO + PARTÍCULAS DORADAS
+   ESCENA 3D CON TUS PNGs DE assets/3d/ + PARTÍCULAS DORADAS
    ========================================================= */
-function createOrnamentTexture(digit) {
-  const c = document.createElement("canvas");
-  c.width = 256;
-  c.height = 320;
-  const ctx = c.getContext("2d");
-
-  // Cinta superior
-  ctx.strokeStyle = "#f4c430";
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(128, 0);
-  ctx.lineTo(128, 62);
-  ctx.stroke();
-
-  // Casquillo dorado
-  ctx.fillStyle = "#d4af37";
-  ctx.fillRect(102, 58, 52, 26);
-
-  // Esfera translúcida
-  const grad = ctx.createRadialGradient(95, 130, 18, 128, 175, 98);
-  grad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
-  grad.addColorStop(0.65, "rgba(232, 238, 255, 0.65)");
-  grad.addColorStop(1, "rgba(200, 180, 255, 0.35)");
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.arc(128, 178, 96, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = "rgba(244, 196, 48, 0.85)";
-  ctx.lineWidth = 4;
-  ctx.stroke();
-
-  // Confeti dorado en la base
-  for (let i = 0; i < 45; i++) {
-    const angle = Math.PI * 0.15 + Math.random() * Math.PI * 0.7;
-    const rad = 52 + Math.random() * 34;
-    ctx.fillStyle = i % 2 === 0 ? "#f4c430" : "#ffe58f";
-    ctx.beginPath();
-    ctx.arc(128 + Math.cos(angle) * rad, 178 + Math.sin(angle) * rad, 2.2 + Math.random() * 2.5, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Dígito metálico dorado
-  ctx.fillStyle = "#b8860b";
-  ctx.font = "bold 118px Georgia, serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(digit, 130, 184);
-
-  const dg = ctx.createLinearGradient(0, 120, 0, 230);
-  dg.addColorStop(0, "#fff4b8");
-  dg.addColorStop(0.5, "#f4c430");
-  dg.addColorStop(1, "#a67600");
-  ctx.fillStyle = dg;
-  ctx.fillText(digit, 128, 180);
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-
 function initNewYearScene3D() {
   const canvas = document.getElementById("scene-3d");
   if (!canvas) return;
@@ -505,7 +167,6 @@ function initNewYearScene3D() {
     return { sp, baseX, baseY, phase: i * 0.9 };
   });
 
-  // Partículas doradas ascendentes
   const count = 260;
   const positions = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
@@ -551,10 +212,10 @@ function initNewYearScene3D() {
   animate();
 }
 
-
+initNewYearScene3D();
 
 /* =========================================================
-   MÚSICA DE AÑO NUEVO (WEB AUDIO API, SIN 404)
+   MÚSICA DE AÑO NUEVO (WEB AUDIO API)
    ========================================================= */
 const musicController = (() => {
   const btn = document.getElementById("music-btn");
@@ -603,8 +264,9 @@ const musicController = (() => {
   function start() {
     if (musicPlaying) return;
     musicPlaying = true;
+    const t = I18N[currentLang] || I18N.es;
     if (btn) {
-      btn.textContent = I18N[currentLang].musicOn;
+      btn.textContent = t.musicOn;
       btn.setAttribute("aria-pressed", "true");
     }
     runSynth();
@@ -614,8 +276,9 @@ const musicController = (() => {
     musicPlaying = false;
     clearTimeout(timer);
     timer = null;
+    const t = I18N[currentLang] || I18N.es;
     if (btn) {
-      btn.textContent = I18N[currentLang].musicOff;
+      btn.textContent = t.musicOff;
       btn.setAttribute("aria-pressed", "false");
     }
   }
@@ -625,7 +288,7 @@ const musicController = (() => {
 })();
 
 /* =========================================================
-   UTILIDADES DE ENLACE Y VALIDACIÓN
+   UTILIDADES DE ENLACE, VALIDACIÓN Y COMPARTIR
    ========================================================= */
 function normalizeCode(str) {
   return String(str || "").trim().replace(/\s+/g, " ").toLowerCase();
@@ -683,7 +346,6 @@ async function shareCapsule(title, text, url) {
   return "unsupported";
 }
 
-
 /* =========================================================
    INICIALIZACIÓN PRINCIPAL
    ========================================================= */
@@ -697,20 +359,25 @@ const viewerView = document.getElementById("viewer-view");
 applyLanguage(getInitialLang(), false);
 
 if (!encodedData && !isDemo) {
-  creatorView.classList.remove("hidden");
+  creatorView?.classList.remove("hidden");
 
   const yearSelect = document.getElementById("year-select");
-  [currentCalendarYear, nextCalendarYear, nextCalendarYear + 1].forEach((yr) => {
-    const opt = document.createElement("option");
-    opt.value = String(yr);
-    opt.textContent = String(yr);
-    if (yr === nextCalendarYear) opt.selected = true;
-    yearSelect.appendChild(opt);
-  });
-  yearSelect.addEventListener("change", () => {
-    activeYear = Number(yearSelect.value) || nextCalendarYear;
-    updateYearTextures(activeYear);
-  });
+  if (yearSelect) {
+    [currentCalendarYear, nextCalendarYear, nextCalendarYear + 1].forEach((yr) => {
+      const opt = document.createElement("option");
+      opt.value = String(yr);
+      opt.textContent = String(yr);
+      if (yr === nextCalendarYear) opt.selected = true;
+      yearSelect.appendChild(opt);
+    });
+    yearSelect.addEventListener("change", () => {
+      activeYear = Number(yearSelect.value) || nextCalendarYear;
+      const m1 = document.getElementById("medallion-year");
+      const m2 = document.getElementById("lock-medallion-year");
+      if (m1) m1.textContent = String(activeYear);
+      if (m2) m2.textContent = String(activeYear);
+    });
+  }
 
   const modeSimpleBtn = document.getElementById("mode-simple-btn");
   const modeDoubleBtn = document.getElementById("mode-double-btn");
@@ -719,14 +386,16 @@ if (!encodedData && !isDemo) {
 
   const setMode = (mode) => {
     cardMode = mode === "double" ? "double" : "simple";
-    modeSimpleBtn.classList.toggle("active", cardMode === "simple");
-    modeDoubleBtn.classList.toggle("active", cardMode === "double");
-    toastGroup.classList.toggle("hidden", cardMode !== "double");
-    messageLabel.textContent =
-      cardMode === "double" ? I18N[currentLang].labelMessageBalance : I18N[currentLang].labelMessageSimple;
+    modeSimpleBtn?.classList.toggle("active", cardMode === "simple");
+    modeDoubleBtn?.classList.toggle("active", cardMode === "double");
+    toastGroup?.classList.toggle("hidden", cardMode !== "double");
+    const t = I18N[currentLang] || I18N.es;
+    if (messageLabel) {
+      messageLabel.textContent = cardMode === "double" ? t.labelMessageBalance : t.labelMessageSimple;
+    }
   };
-  modeSimpleBtn.addEventListener("click", () => setMode("simple"));
-  modeDoubleBtn.addEventListener("click", () => setMode("double"));
+  modeSimpleBtn?.addEventListener("click", () => setMode("simple"));
+  modeDoubleBtn?.addEventListener("click", () => setMode("double"));
 
   const recipientInput = document.getElementById("recipient");
   const senderInput = document.getElementById("sender");
@@ -746,8 +415,8 @@ if (!encodedData && !isDemo) {
   let undoStack = [""];
   let redoStack = [];
   const syncHistory = () => {
-    undoBtn.disabled = undoStack.length <= 1;
-    redoBtn.disabled = redoStack.length === 0;
+    if (undoBtn) undoBtn.disabled = undoStack.length <= 1;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
   };
   const pushSnap = (val) => {
     if (undoStack[undoStack.length - 1] !== val) {
@@ -758,20 +427,20 @@ if (!encodedData && !isDemo) {
     }
   };
   const updateCounters = () => {
-    counterEl.textContent = `${textarea.value.length} / ${MAX_MSG}`;
-    counterToastEl.textContent = `${toastTextarea.value.length} / ${MAX_TOAST}`;
+    if (counterEl && textarea) counterEl.textContent = `${textarea.value.length} / ${MAX_MSG}`;
+    if (counterToastEl && toastTextarea) counterToastEl.textContent = `${toastTextarea.value.length} / ${MAX_TOAST}`;
   };
   const persistDraft = () => {
     try {
       sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
-        to: recipientInput.value,
-        from: senderInput.value,
-        code: codeInput.value,
-        date: unlockDateInput.value,
-        word: wordInput.value,
+        to: recipientInput?.value || "",
+        from: senderInput?.value || "",
+        code: codeInput?.value || "",
+        date: unlockDateInput?.value || "",
+        word: wordInput?.value || "",
         mode: cardMode,
-        msg: textarea.value,
-        toast: toastTextarea.value
+        msg: textarea?.value || "",
+        toast: toastTextarea?.value || ""
       }));
     } catch {}
   };
@@ -779,30 +448,30 @@ if (!encodedData && !isDemo) {
   try {
     const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
     if (saved && typeof saved === "object") {
-      if (saved.to) recipientInput.value = saved.to;
-      if (saved.from) senderInput.value = saved.from;
-      if (saved.code) codeInput.value = saved.code;
-      if (saved.date) unlockDateInput.value = saved.date;
-      if (saved.word) wordInput.value = saved.word;
-      if (saved.msg) textarea.value = saved.msg;
-      if (saved.toast) toastTextarea.value = saved.toast;
+      if (saved.to && recipientInput) recipientInput.value = saved.to;
+      if (saved.from && senderInput) senderInput.value = saved.from;
+      if (saved.code && codeInput) codeInput.value = saved.code;
+      if (saved.date && unlockDateInput) unlockDateInput.value = saved.date;
+      if (saved.word && wordInput) wordInput.value = saved.word;
+      if (saved.msg && textarea) textarea.value = saved.msg;
+      if (saved.toast && toastTextarea) toastTextarea.value = saved.toast;
       if (saved.mode) setMode(saved.mode);
-      undoStack = [textarea.value];
+      undoStack = [textarea?.value || ""];
     }
   } catch {}
   updateCounters();
   syncHistory();
 
-  undoBtn.addEventListener("click", () => {
-    if (undoStack.length <= 1) return;
+  undoBtn?.addEventListener("click", () => {
+    if (undoStack.length <= 1 || !textarea) return;
     redoStack.push(undoStack.pop());
     textarea.value = undoStack[undoStack.length - 1] ?? "";
     updateCounters();
     persistDraft();
     syncHistory();
   });
-  redoBtn.addEventListener("click", () => {
-    if (!redoStack.length) return;
+  redoBtn?.addEventListener("click", () => {
+    if (!redoStack.length || !textarea) return;
     const next = redoStack.pop();
     undoStack.push(next);
     textarea.value = next;
@@ -812,36 +481,37 @@ if (!encodedData && !isDemo) {
   });
 
   [recipientInput, senderInput, codeInput, unlockDateInput, wordInput, toastTextarea].forEach((el) => {
-    el.addEventListener("input", () => {
+    el?.addEventListener("input", () => {
       updateCounters();
       persistDraft();
     });
   });
 
-  textarea.addEventListener("input", () => {
+  textarea?.addEventListener("input", () => {
     pushSnap(textarea.value);
     updateCounters();
     persistDraft();
   });
 
-  textarea.addEventListener("keydown", (e) => {
+  textarea?.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       e.preventDefault();
-      document.getElementById("letter-form").requestSubmit();
+      document.getElementById("letter-form")?.requestSubmit();
     }
   });
 
-  templateSelect.addEventListener("change", () => {
+  templateSelect?.addEventListener("change", () => {
     const val = templateSelect.value;
+    if (!textarea) return;
     pushSnap(textarea.value);
     if (!val) {
       textarea.value = "";
-      toastTextarea.value = "";
+      if (toastTextarea) toastTextarea.value = "";
     } else {
-      const tpl = I18N[currentLang].templates[val];
+      const tpl = I18N[currentLang]?.templates?.[val];
       if (tpl) {
-        textarea.value = tpl.main;
-        if (cardMode === "double") toastTextarea.value = tpl.toast;
+        textarea.value = tpl.wishText ?? tpl.main ?? "";
+        if (cardMode === "double" && toastTextarea) toastTextarea.value = tpl.toast ?? "";
       }
     }
     pushSnap(textarea.value);
@@ -849,22 +519,18 @@ if (!encodedData && !isDemo) {
     persistDraft();
   });
 
-  clearDraftBtn.addEventListener("click", () => {
-    pushSnap(textarea.value);
-    recipientInput.value = "";
-    senderInput.value = "";
-    codeInput.value = "";
-    unlockDateInput.value = "";
-    wordInput.value = "";
-    textarea.value = "";
-    toastTextarea.value = "";
-    templateSelect.value = "";
+  clearDraftBtn?.addEventListener("click", () => {
+    if (textarea) pushSnap(textarea.value);
+    [recipientInput, senderInput, codeInput, unlockDateInput, wordInput, textarea, toastTextarea].forEach((el) => {
+      if (el) el.value = "";
+    });
+    if (templateSelect) templateSelect.value = "";
     pushSnap("");
     updateCounters();
     try { sessionStorage.removeItem(DRAFT_KEY); } catch {}
   });
 
-  demoBtn.addEventListener("click", () => {
+  demoBtn?.addEventListener("click", () => {
     window.location.href = `${baseUrlClean}?demo=1&lang=${currentLang}`;
   });
 
@@ -874,45 +540,33 @@ if (!encodedData && !isDemo) {
   const copyLinkBtn = document.getElementById("copy-link-btn");
   const copyCodeBtn = document.getElementById("copy-code-btn");
   const shareNativeBtn = document.getElementById("share-native-btn");
-  const waBtn = document.getElementById("share-whatsapp");
-  const mailBtn = document.getElementById("share-email");
-  const fbBtn = document.getElementById("share-facebook");
   const urlWarnEl = document.getElementById("url-length-warning");
   const feedbackEl = document.getElementById("share-feedback");
 
   let lastGeneratedUrl = "";
   let lastGeneratedCode = "";
 
-  shareNote.addEventListener("input", () => {
+  shareNote?.addEventListener("input", () => {
     shareNote.dataset.edited = "1";
-    updateSocialLinks();
   });
 
-  function updateSocialLinks() {
-    if (!lastGeneratedUrl) return;
-    const note = (shareNote.value || I18N[currentLang].defaultShareNote).trim();
-    const combined = `${note}\n${lastGeneratedUrl}`;
-    waBtn.href = `https://wa.me/?text=${encodeURIComponent(combined)}`;
-    mailBtn.href = `mailto:?subject=${encodeURIComponent(I18N[currentLang].title)}&body=${encodeURIComponent(combined)}`;
-    fbBtn.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(lastGeneratedUrl)}&quote=${encodeURIComponent(note)}`;
-  }
-
-  document.getElementById("letter-form").addEventListener("submit", (e) => {
+  document.getElementById("letter-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const errEl = document.getElementById("creator-error");
-    errEl.classList.add("hidden");
-    feedbackEl.classList.add("hidden");
+    errEl?.classList.add("hidden");
+    feedbackEl?.classList.add("hidden");
 
+    const t = I18N[currentLang] || I18N.es;
     const payload = {
-      to: recipientInput.value.trim(),
-      from: senderInput.value.trim(),
-      code: codeInput.value.trim(),
-      msg: textarea.value.trim().replace(/\r\n/g, "\n"),
-      toast: cardMode === "double" ? toastTextarea.value.trim().replace(/\r\n/g, "\n") : "",
+      to: (recipientInput?.value || "").trim(),
+      from: (senderInput?.value || "").trim(),
+      code: (codeInput?.value || "").trim(),
+      msg: (textarea?.value || "").trim().replace(/\r\n/g, "\n"),
+      toast: cardMode === "double" ? (toastTextarea?.value || "").trim().replace(/\r\n/g, "\n") : "",
       mode: cardMode,
       year: activeYear,
-      date: unlockDateInput.value || "",
-      word: wordInput.value.trim(),
+      date: unlockDateInput?.value || "",
+      word: (wordInput?.value || "").trim(),
       lang: currentLang
     };
 
@@ -920,56 +574,56 @@ if (!encodedData && !isDemo) {
       const token = encodePayload(payload);
       lastGeneratedUrl = `${baseUrlClean}?d=${token}`;
       lastGeneratedCode = payload.code;
-      shareLink.value = lastGeneratedUrl;
-      shareBox.classList.remove("hidden");
-      updateSocialLinks();
+      if (shareLink) shareLink.value = lastGeneratedUrl;
+      shareBox?.classList.remove("hidden");
 
-      if (lastGeneratedUrl.length > 2500) {
-        urlWarnEl.textContent = I18N[currentLang].urlLongWarn;
-        urlWarnEl.classList.remove("hidden");
-      } else {
-        urlWarnEl.classList.add("hidden");
+      if (urlWarnEl) {
+        if (lastGeneratedUrl.length > 2500) {
+          urlWarnEl.textContent = t.urlLongWarn;
+          urlWarnEl.classList.remove("hidden");
+        } else {
+          urlWarnEl.classList.add("hidden");
+        }
       }
       try { sessionStorage.removeItem(DRAFT_KEY); } catch {}
     } catch {
-      errEl.textContent = "Error generating link.";
-      errEl.classList.remove("hidden");
+      if (errEl) {
+        errEl.textContent = "Error generating link.";
+        errEl.classList.remove("hidden");
+      }
     }
   });
 
-  copyLinkBtn.addEventListener("click", () => {
+  copyLinkBtn?.addEventListener("click", () => {
     if (!lastGeneratedUrl) return;
-    navigator.clipboard.writeText(lastGeneratedUrl);
-    feedbackEl.textContent = I18N[currentLang].copiedLink;
-    feedbackEl.classList.remove("hidden");
+    navigator.clipboard?.writeText(lastGeneratedUrl);
+    if (feedbackEl) {
+      feedbackEl.textContent = (I18N[currentLang] || I18N.es).copiedLink;
+      feedbackEl.classList.remove("hidden");
+    }
   });
 
-  copyCodeBtn.addEventListener("click", () => {
+  copyCodeBtn?.addEventListener("click", () => {
     if (!lastGeneratedCode) return;
-    navigator.clipboard.writeText(lastGeneratedCode);
-    feedbackEl.textContent = I18N[currentLang].copiedCode;
-    feedbackEl.classList.remove("hidden");
+    navigator.clipboard?.writeText(lastGeneratedCode);
+    if (feedbackEl) {
+      feedbackEl.textContent = (I18N[currentLang] || I18N.es).copiedCode;
+      feedbackEl.classList.remove("hidden");
+    }
   });
 
-
-  shareNativeBtn.addEventListener("click", async () => {
+  shareNativeBtn?.addEventListener("click", async () => {
     if (!lastGeneratedUrl) return;
-    const note = (shareNote.value || I18N[currentLang].defaultShareNote).trim();
-    const status = await shareCapsule(I18N[currentLang].title, note, lastGeneratedUrl);
-    if (status === "copied") {
-    feedbackEl.textContent = I18N[currentLang].copiedLink;
-    feedbackEl.classList.remove("hidden");
-  }
-});
-
-
-
-
-
-
-
+    const t = I18N[currentLang] || I18N.es;
+    const note = (shareNote?.value || t.defaultShareNote || t.note || "").trim();
+    const status = await shareCapsule(t.title, note, lastGeneratedUrl);
+    if (status === "copied" && feedbackEl) {
+      feedbackEl.textContent = t.copiedLink;
+      feedbackEl.classList.remove("hidden");
+    }
+  });
 } else {
-  viewerView.classList.remove("hidden");
+  viewerView?.classList.remove("hidden");
 
   let letterData = null;
   const demoHintEl = document.getElementById("demo-hint");
@@ -979,31 +633,38 @@ if (!encodedData && !isDemo) {
   if (isDemo) {
     const demoLang = params.get("lang");
     if (demoLang && VALID_LANGS.includes(demoLang)) applyLanguage(demoLang, false);
-    letterData = { ...I18N[currentLang].demo, lang: currentLang };
-    demoHintEl.textContent = I18N[currentLang].demoHint;
-    demoHintEl.classList.remove("hidden");
+    const t = I18N[currentLang] || I18N.es;
+    letterData = { ...(t.demo || {}), year: nextCalendarYear, lang: currentLang };
+    if (demoHintEl && t.demoHint) {
+      demoHintEl.textContent = t.demoHint;
+      demoHintEl.classList.remove("hidden");
+    }
   } else {
     try {
       letterData = decodePayload(encodedData);
       if (letterData.lang) applyLanguage(letterData.lang, false);
     } catch {
-      document.getElementById("error-msg").classList.remove("hidden");
+      document.getElementById("error-msg")?.classList.remove("hidden");
     }
   }
 
-  if (letterData && letterData.year) {
+  if (letterData?.year) {
     activeYear = Number(letterData.year) || nextCalendarYear;
-    updateYearTextures(activeYear);
+    const m1 = document.getElementById("medallion-year");
+    const m2 = document.getElementById("lock-medallion-year");
+    if (m1) m1.textContent = String(activeYear);
+    if (m2) m2.textContent = String(activeYear);
   }
 
   let dateLocked = false;
-  if (letterData && letterData.date) {
+  if (letterData?.date) {
     const today = new Date().toISOString().slice(0, 10);
-    if (today < letterData.date) {
+    if (today < letterData.date && dateNoticeEl) {
       dateLocked = true;
-      dateNoticeEl.textContent = `${I18N[currentLang].dateLockedPrefix} ${letterData.date}.`;
+      const t = I18N[currentLang] || I18N.es;
+      dateNoticeEl.textContent = `${t.dateLockedPrefix} ${letterData.date}.`;
       dateNoticeEl.classList.remove("hidden");
-      bypassBtn.classList.remove("hidden");
+      bypassBtn?.classList.remove("hidden");
     }
   }
 
@@ -1019,106 +680,125 @@ if (!encodedData && !isDemo) {
   const flipBtn = document.getElementById("flip-card-btn");
 
   const openLetter = () => {
-    errorMsg.classList.add("hidden");
-    lockScreen.classList.add("hidden");
-    letterContent.classList.remove("hidden");
+    errorMsg?.classList.add("hidden");
+    lockScreen?.classList.add("hidden");
+    letterContent?.classList.remove("hidden");
     musicController.start();
 
+    const t = I18N[currentLang] || I18N.es;
     const isDouble = letterData.mode === "double" && Boolean(letterData.toast);
-    document.getElementById("view-year-badge").textContent = String(letterData.year || nextCalendarYear);
-    document.getElementById("view-recipient").textContent = letterData.to;
-    document.getElementById("view-message").textContent = letterData.msg;
-    document.getElementById("view-sender").textContent = letterData.from;
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setText("view-year-badge", String(letterData.year || nextCalendarYear));
+    setText("view-recipient", letterData.to);
+    setText("view-message", letterData.msg);
+    setText("view-sender", letterData.from);
 
     const wordBadge = document.getElementById("view-word-badge");
-    if (letterData.word) {
-      wordBadge.textContent = letterData.word;
-      wordBadge.classList.remove("hidden");
+    if (wordBadge) {
+      if (letterData.word) {
+        wordBadge.textContent = letterData.word;
+        wordBadge.classList.remove("hidden");
+      } else {
+        wordBadge.classList.add("hidden");
+      }
     }
 
     if (isDouble) {
-      flipControls.classList.remove("hidden");
-      document.getElementById("view-message-toast").textContent = letterData.toast;
-      document.getElementById("view-sender-back").textContent = letterData.from;
+      flipControls?.classList.remove("hidden");
+      setText("view-message-toast", letterData.toast);
+      setText("view-sender-back", letterData.from);
     } else {
-      flipControls.classList.add("hidden");
+      flipControls?.classList.add("hidden");
     }
 
-    // Rellena versión limpia de impresión (sin emojis de borde ni SHA-256)
-    document.getElementById("print-title-front").textContent = `${I18N[currentLang].title} ${letterData.year || nextCalendarYear}`;
-    document.getElementById("print-word-line").textContent = letterData.word ? `${I18N[currentLang].wordLinePrefix} ${letterData.word}` : "";
-    document.getElementById("print-recipient").textContent = letterData.to;
-    document.getElementById("print-body-front").textContent = letterData.msg;
-    document.getElementById("print-sender").textContent = letterData.from;
+    setText("print-title-front", `${t.title} ${letterData.year || nextCalendarYear}`);
+    setText("print-word-line", letterData.word ? `${t.wordLinePrefix} ${letterData.word}` : "");
+    setText("print-recipient", letterData.to);
+    setText("print-body-front", letterData.msg);
+    setText("print-sender", letterData.from);
 
     const printBack = document.getElementById("print-page-back");
-    if (isDouble) {
+    if (isDouble && printBack) {
       printBack.classList.remove("hidden");
-      document.getElementById("print-body-back").textContent = letterData.toast;
-      document.getElementById("print-sender-back").textContent = letterData.from;
+      setText("print-body-back", letterData.toast);
+      setText("print-sender-back", letterData.from);
     } else {
-      printBack.classList.add("hidden");
+      printBack?.classList.add("hidden");
     }
   };
 
-  unlockForm.addEventListener("submit", (e) => {
+  unlockForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!letterData) return;
-    if (normalizeCode(unlockCodeInput.value) === normalizeCode(letterData.code)) {
+    if (normalizeCode(unlockCodeInput?.value) === normalizeCode(letterData.code)) {
       openLetter();
     } else {
-      errorMsg.classList.remove("hidden");
+      errorMsg?.classList.remove("hidden");
     }
   });
 
-  bypassBtn.addEventListener("click", () => {
+  bypassBtn?.addEventListener("click", () => {
     if (!letterData || !dateLocked) return;
     openLetter();
   });
 
   const setFlipped = (flipped) => {
-    flipCard.classList.toggle("is-flipped", flipped);
-    tabFront.classList.toggle("active", !flipped);
-    tabBack.classList.toggle("active", flipped);
+    flipCard?.classList.toggle("is-flipped", flipped);
+    tabFront?.classList.toggle("active", !flipped);
+    tabBack?.classList.toggle("active", flipped);
   };
   tabFront?.addEventListener("click", () => setFlipped(false));
   tabBack?.addEventListener("click", () => setFlipped(true));
-  flipBtn?.addEventListener("click", () => setFlipped(!flipCard.classList.contains("is-flipped")));
+  flipBtn?.addEventListener("click", () => setFlipped(!flipCard?.classList.contains("is-flipped")));
 
   const pdfModal = document.getElementById("pdf-preview-modal");
   document.getElementById("preview-pdf-btn")?.addEventListener("click", (e) => {
     e.stopPropagation();
     if (!letterData) return;
-    document.getElementById("preview-year-line").textContent = `${I18N[currentLang].title} · ${letterData.year || nextCalendarYear}`;
+    const t = I18N[currentLang] || I18N.es;
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setText("preview-year-line", `${t.title} · ${letterData.year || nextCalendarYear}`);
     const pWord = document.getElementById("preview-word-line");
-    if (letterData.word) {
-      pWord.textContent = `${I18N[currentLang].wordLinePrefix} ${letterData.word}`;
-      pWord.classList.remove("hidden");
-    } else {
-      pWord.classList.add("hidden");
+    if (pWord) {
+      if (letterData.word) {
+        pWord.textContent = `${t.wordLinePrefix} ${letterData.word}`;
+        pWord.classList.remove("hidden");
+      } else {
+        pWord.classList.add("hidden");
+      }
     }
-    document.getElementById("preview-recipient").textContent = letterData.to;
-    document.getElementById("preview-message").textContent = letterData.msg;
-    document.getElementById("preview-sender").textContent = letterData.from;
+    setText("preview-recipient", letterData.to);
+    setText("preview-message", letterData.msg);
+    setText("preview-sender", letterData.from);
 
     const pToastSec = document.getElementById("preview-toast-section");
-    if (letterData.mode === "double" && letterData.toast) {
+    if (letterData.mode === "double" && letterData.toast && pToastSec) {
       pToastSec.classList.remove("hidden");
-      document.getElementById("preview-message-toast").textContent = letterData.toast;
+      setText("preview-message-toast", letterData.toast);
     } else {
-      pToastSec.classList.add("hidden");
+      pToastSec?.classList.add("hidden");
     }
-    pdfModal.classList.remove("hidden");
+    pdfModal?.classList.remove("hidden");
   });
 
-  document.getElementById("close-preview-btn")?.addEventListener("click", () => pdfModal.classList.add("hidden"));
+  document.getElementById("close-preview-btn")?.addEventListener("click", () => pdfModal?.classList.add("hidden"));
   document.getElementById("print-pdf-btn")?.addEventListener("click", (e) => {
     e.stopPropagation();
     window.print();
   });
   document.getElementById("confirm-print-btn")?.addEventListener("click", (e) => {
     e.stopPropagation();
-    pdfModal.classList.add("hidden");
+    pdfModal?.classList.add("hidden");
     window.print();
   });
 }
