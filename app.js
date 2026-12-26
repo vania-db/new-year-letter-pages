@@ -1,4 +1,6 @@
 import * as THREE from "./three.module.js";
+import { I18N } from "./i18n.js";
+
 
 const MAX_NAME = 80;
 const MAX_CODE = 32;
@@ -11,6 +13,12 @@ const VALID_LANGS = ["es", "fr", "en"];
 
 const currentCalendarYear = new Date().getFullYear();
 const nextCalendarYear = currentCalendarYear + 1;
+
+const prevEl = document.getElementById("prev-year");
+const currEl = document.getElementById("curr-year");
+if (prevEl) prevEl.textContent = String(currentCalendarYear - 1);
+if (currEl) currEl.textContent = String(currentCalendarYear);
+
 
 const I18N = {
   es: {
@@ -446,8 +454,11 @@ function createOrnamentTexture(digit) {
   return tex;
 }
 
+
 function initNewYearScene3D() {
   const canvas = document.getElementById("scene-3d");
+  if (!canvas) return;
+
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -456,36 +467,46 @@ function initNewYearScene3D() {
   const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0, 9.5);
 
-  const sprites = [];
-  const xPositions = [-4.6, -2.9, 2.9, 4.6];
-  const yPositions = [2.4, 1.9, 1.9, 2.4];
+  const loader = new THREE.TextureLoader();
+  const assetFiles = [
+    "glasses-3d.png",
+    "champagne-3d.png",
+    "bow-3d.png",
+    "clock-3d.png",
+    "streamers-3d.png",
+    "balloons-3d.png",
+    "candles-3d.png",
+    "gifts-3d.png",
+    "hats-3d.png",
+    "sphere-year-3d.png"
+  ];
 
-  for (let i = 0; i < 4; i++) {
-    const mat = new THREE.SpriteMaterial({ transparent: true, opacity: 0.92 });
+  const props3D = assetFiles.map((file, i) => {
+    const mat = new THREE.SpriteMaterial({ transparent: true, opacity: 0.85 });
+    loader.load(
+      `./assets/3d/${file}`,
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        mat.map = tex;
+        mat.needsUpdate = true;
+      },
+      undefined,
+      () => {}
+    );
+
     const sp = new THREE.Sprite(mat);
-    sp.position.set(xPositions[i], yPositions[i], -1.8);
-    sp.scale.set(1.55, 1.95, 1);
+    const side = i % 2 === 0 ? -1 : 1;
+    const baseX = side * (4.4 + (i % 3) * 0.7);
+    const baseY = -2.8 + ((i * 1.3) % 5.6);
+    sp.position.set(baseX, baseY, -2.2);
+    sp.scale.set(1.25, 1.25, 1);
     scene.add(sp);
-    sprites.push({ sp, baseY: yPositions[i], phase: i * 1.3 });
-  }
 
-  updateYearTextures = (yearVal) => {
-    const digits = String(yearVal).padStart(4, "0").slice(0, 4).split("");
-    sprites.forEach((item, idx) => {
-      if (item.sp.material.map) item.sp.material.map.dispose();
-      item.sp.material.map = createOrnamentTexture(digits[idx] || "0");
-      item.sp.material.needsUpdate = true;
-    });
-    const m1 = document.getElementById("medallion-year");
-    const m2 = document.getElementById("lock-medallion-year");
-    if (m1) m1.textContent = String(yearVal);
-    if (m2) m2.textContent = String(yearVal);
-  };
-
-  updateYearTextures(activeYear);
+    return { sp, baseX, baseY, phase: i * 0.9 };
+  });
 
   // Partículas doradas ascendentes
-  const count = 300;
+  const count = 260;
   const positions = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
     positions[i * 3] = (Math.random() - 0.5) * 18;
@@ -512,9 +533,10 @@ function initNewYearScene3D() {
     const t = clock.getElapsedTime();
     const factor = calmMode ? 0.15 : 1;
 
-    sprites.forEach((item) => {
-      item.sp.position.y = item.baseY + Math.sin(t * 0.9 * factor + item.phase) * 0.18;
-      item.sp.material.rotation = Math.sin(t * 0.7 * factor + item.phase) * 0.07;
+    props3D.forEach((item) => {
+      item.sp.position.y = item.baseY + Math.sin(t * 0.75 * factor + item.phase) * 0.22;
+      item.sp.position.x = item.baseX + Math.cos(t * 0.35 * factor + item.phase) * 0.14;
+      item.sp.material.rotation = Math.sin(t * 0.5 * factor + item.phase) * 0.06;
     });
 
     const arr = geo.attributes.position.array;
@@ -523,12 +545,13 @@ function initNewYearScene3D() {
       if (arr[i * 3 + 1] > 7.2) arr[i * 3 + 1] = -7;
     }
     geo.attributes.position.needsUpdate = true;
+
     renderer.render(scene, camera);
   }
   animate();
 }
 
-initNewYearScene3D();
+
 
 /* =========================================================
    MÚSICA DE AÑO NUEVO (WEB AUDIO API, SIN 404)
@@ -642,6 +665,24 @@ function decodePayload(token) {
   if (!isValidPayload(parsed)) throw new Error("Invalid content");
   return parsed;
 }
+
+async function shareCapsule(title, text, url) {
+  const payload = `${text}\n${url}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text, url });
+      return "shared";
+    } catch (err) {
+      if (err?.name === "AbortError") return "cancelled";
+    }
+  }
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(payload);
+    return "copied";
+  }
+  return "unsupported";
+}
+
 
 /* =========================================================
    INICIALIZACIÓN PRINCIPAL
@@ -910,21 +951,23 @@ if (!encodedData && !isDemo) {
     feedbackEl.classList.remove("hidden");
   });
 
+
   shareNativeBtn.addEventListener("click", async () => {
     if (!lastGeneratedUrl) return;
     const note = (shareNote.value || I18N[currentLang].defaultShareNote).trim();
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: I18N[currentLang].title, text: note, url: lastGeneratedUrl });
-        return;
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-      }
-    }
-    navigator.clipboard.writeText(`${note}\n${lastGeneratedUrl}`);
+    const status = await shareCapsule(I18N[currentLang].title, note, lastGeneratedUrl);
+    if (status === "copied") {
     feedbackEl.textContent = I18N[currentLang].copiedLink;
     feedbackEl.classList.remove("hidden");
-  });
+  }
+});
+
+
+
+
+
+
+
 } else {
   viewerView.classList.remove("hidden");
 

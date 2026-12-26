@@ -849,3 +849,10 @@ input:focus, textarea:focus, select:focus {
   .print-closing { text-align: right; margin-top: 1cm; }
   .print-page-break { break-before: page; page-break-before: always; padding-top: 0.6cm; }
 }
+
+.side-spheres { position: fixed; inset: 0; pointer-events: none; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 0 1.2rem; }
+.sphere-badge { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 700 1.4rem/1 "Snell Roundhand", "Brush Script MT", Georgia, serif; color: #ffe58f; background: radial-gradient(circle at 30% 25%, rgba(255,244,184,.35), rgba(18,16,28,.92) 70%); border: 1.5px solid rgba(244,196,48,.75); box-shadow: 0 14px 35px rgba(0,0,0,.55); }
+.sheet-title { font-family: "Snell Roundhand", "Edwardian Script ITC", Georgia, serif; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: .02em; }
+.mirror-flip { transform-style: preserve-3d; transition: transform .85s cubic-bezier(.22,1,.36,1); -webkit-box-reflect: below 6px linear-gradient(transparent 65%, rgba(244,196,48,.16)); }
+.mirror-flip.is-flipped { transform: rotateY(180deg); }
+@media (max-width: 900px) { .side-spheres { display: none; } }
