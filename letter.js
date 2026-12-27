@@ -27,7 +27,7 @@ $('write').onsubmit = async e => {
   $('submit').disabled = false;
   toast(); $('qr').hidden = true; $('note').value = t('msg'); $('result').hidden = false; say('write', 'done');
 };
-const url = () => `${location.origin}${location.pathname}#d=${cipher}`;
+const url = () => `${location.origin}${location.pathname}?l=${document.documentElement.lang}#d=${cipher}`;
 const copy = async s => { await navigator.clipboard.writeText(s); say('write', 'done'); };
 $('link').onclick = () => copy(url());
 $('copycode').onclick = () => copy($('secret').value);
@@ -187,11 +187,6 @@ new MutationObserver(() => {
   info($('longnote'), size > 2900 ? 'toolong' : size > 1000 ? 'longqr' : '');
 }).observe($('result'), { attributeFilter: ['hidden'] });
 
-$('help').onclick = () => {
-  $('helptext').hidden = !$('helptext').hidden;
-  $('help').setAttribute('aria-expanded', !$('helptext').hidden);
-};
-
 const qrBlob = () => {
   const bin = atob($('qr').toDataURL('image/png').split(',')[1]);
   return new Blob([Uint8Array.from(bin, c => c.charCodeAt(0))], { type: 'image/png' });
@@ -224,3 +219,21 @@ document.querySelector('.skip').onclick = () => {
   const view = ['homeview', 'write', 'read'].map($).find(v => !v.hidden);
   view.tabIndex = -1; view.focus();
 };
+
+$('tpl').onchange = () => {
+  const k = $('tpl').value;
+  $('tpl').value = '';
+  if (!k) return;
+  last.focus();
+  last.select();
+  document.execCommand(k === 'zero' ? 'delete' : 'insertText', false, k === 'zero' ? null : t(k));
+};
+
+$('copycode').onclick = async () => {
+  try { await navigator.clipboard.writeText($('secret').value); info($('copied'), 'copiedcode'); }
+  catch { info($('copied'), 'nocopy'); }
+};
+
+$('file').onclick = () => $('filedlg').showModal();
+$('filecancel').onclick = () => $('filedlg').close();
+$('fileok').onclick = () => { $('filedlg').close(); download('carta.capsule', cipher, 'text/plain'); };

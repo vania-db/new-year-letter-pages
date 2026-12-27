@@ -12,3 +12,7 @@ Object.assign(texts.en, { start:'Start creating my own letter', back:'Go back', 
 Object.assign(texts.es, { createdBy:'Creado por', services:'Servicios informáticos y desarrollo web.', page:'Página' });
 Object.assign(texts.fr, { createdBy:'Créé par', services:'Services informatiques et développement web.', page:'Site' });
 Object.assign(texts.en, { createdBy:'Created by', services:'IT services and web development.', page:'Website' });
+
+Object.assign(texts.es, { zero:'Empezar desde cero', copiedcode:'Se ha copiado correctamente.', ok:'He entendido' });
+Object.assign(texts.fr, { zero:'Partir de zéro', copiedcode:'Copié avec succès.', ok:'J’ai compris' });
+Object.assign(texts.en, { zero:'Start from scratch', copiedcode:'Copied successfully.', ok:'I understand' });

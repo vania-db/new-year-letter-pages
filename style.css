@@ -115,3 +115,7 @@ dialog{width:min(46rem,96vw);border:1px solid var(--gold);background:#f8ebc6}
 .creator-links{gap:.8rem}
 .creator-links a{color:#f8e3a0;font-weight:700;text-decoration:none;padding:.5rem}
 .creator-links a:hover,.creator-links a:focus-visible{text-decoration:underline;outline-color:#f8e3a0}
+
+#write{border-radius:1.8rem}
+#write button,#write select{border-radius:.7rem}
+

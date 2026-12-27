@@ -6,7 +6,7 @@ const store = {
   get: k => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
 };
-let lang = store.get('lang') || navigator.language.slice(0, 2);
+let lang = new URLSearchParams(location.search).get('l') || store.get('lang') || navigator.language.slice(0, 2);
 if (!texts[lang]) lang = 'es';
 let calm = (store.get('calm') ?? String(matchMedia('(prefers-reduced-motion: reduce)').matches)) === 'true';
 let shownYear;
