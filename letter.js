@@ -1,12 +1,13 @@
 import { seal, open } from './crypto.js';
-import { texts } from './i18n.js';
+import { texts, fill } from './i18n.js';
+import { cycle } from './countdown.js';
 const $ = id => document.getElementById(id);
 const t = k => texts[document.documentElement.lang][k];
 const fields = ['to', 'from', 'a', 'b', 'date', 'initials', 'style', 'double'];
 let cipher = '', incoming = '', letter, face = 0, last = $('a');
 
 const say = (form, k) => { $(form).querySelector('.status').textContent = k ? t(k) : ''; };
-const count = () => ['a', 'b'].forEach(i => $('n' + i).textContent = `${$(i).value.length} / 3000`);
+const count = () => ['a', 'b'].forEach(i => $('n' + i).textContent = `${$(i).value.length} / 2000`);
 const read = () => Object.fromEntries(fields.map(i => [i, i === 'double' ? $(i).checked : $(i).value]));
 const save = () => { try { localStorage.setItem('draft', JSON.stringify(read())); } catch {} };
 try { const d = JSON.parse(localStorage.getItem('draft')); fields.forEach(i => { if (i === 'double') $(i).checked = !!d?.[i]; else if (d?.[i]) $(i).value = d[i]; }); } catch {}
@@ -50,9 +51,12 @@ function turn() { $('ra').hidden = face === 1; $('rb').hidden = face === 0; }
 $('envelope').onsubmit = async e => {
   e.preventDefault();
   try { letter = await open(incoming.split('.')[0], $('key').value); } catch { return say('envelope', 'bad'); }
-  say('envelope'); $('envelope').hidden = true;
-  const now = new Date().toLocaleDateString('sv');
-  if (letter.date > now) { $('early').hidden = false; $('when').textContent = `${t('early')} ${letter.date}`; }
+  say('envelope');
+  const form = $('envelope');
+  form.classList.add('open');
+  await new Promise(r => setTimeout(r, document.documentElement.classList.contains('calm') ? 0 : 2200));
+  form.hidden = true;
+  if (letter.date > new Date().toLocaleDateString('sv')) { $('early').hidden = false; $('when').textContent = `${t('early')} ${letter.date}`; }
   else show();
 };
 $('anyway').onclick = show;
@@ -63,19 +67,21 @@ $('ics').onclick = () => {
 $('flip').onclick = () => { face = 1 - face; turn(); $('sheet').classList.remove('opening', 'turn'); void $('sheet').offsetWidth; $('sheet').classList.add('turn'); };
 $('reply').onclick = () => { $('to').value = letter.from; $('from').value = letter.to; $('a').value = $('b').value = $('secret').value = ''; $('result').hidden = true; count(); save(); location.hash = 'write'; };
 const page = text => {
-  const p = document.createElement('article');
-  p.className = `page ${['champ', 'frame'].includes(letter.style) ? letter.style : ''}`;
-  p.textContent = text.replace(/\p{Extended_Pictographic}/gu, '');
+  const el = (tag, cls, content = '') => Object.assign(document.createElement(tag), { className: cls, textContent: content });
+  const p = el('article', 'page');
+  const img = el('img', ''); img.src = 'assets/postal.svg'; img.alt = '';
+  const size = text.length > 1100 ? 'long' : text.length > 500 ? 'mid' : '';
+  p.append(img, el('h3', 'ptitle', fill(t('happy'), { y: cycle().year })), el('div', `ptext ${size}`, text));
   return p;
 };
 $('pdf').onclick = () => {
-  const texts2 = [`${letter.to}\n\n${letter.a}`];
-  if (letter.double) texts2.push(letter.b);
-  texts2[texts2.length - 1] += `\n\n${letter.from}`;
-  $('pages').replaceChildren(...texts2.map(page)); $('dlg').showModal();
+  const list = [`${letter.to}\n\n${letter.a}`];
+  if (letter.double) list.push(letter.b);
+  list[list.length - 1] += `\n\n${letter.from}`;
+  $('pages').replaceChildren(...list.map(page)); $('dlg').showModal();
 };
 $('close').onclick = () => $('dlg').close();
-$('doprint').onclick = () => { $('printarea').replaceChildren(...[...$('pages').children].map(n => n.cloneNode(true))); $('dlg').close(); print(); };
+$('doprint').onclick = () => { $('printarea').replaceChildren(...[...$('pages').children].map(n => n.cloneNode(true))); $('dlg').close(); Promise.all([...$('printarea').querySelectorAll('img')].map(i => i.decode())).finally(() => print()); };
 $('qrbtn').onclick = () => {
   try {
     const q = qrcode(0, 'L'); q.addData(url()); q.make();
@@ -106,7 +112,7 @@ function route() {
   $('write').hidden = h !== 'write'; $('read').hidden = !reading;
   if (reading) {
     incoming = h.startsWith('d=') ? h.slice(2) : '';
-    $('envelope').hidden = false; $('early').hidden = $('letter').hidden = true; $('key').value = '';
+    $('envelope').hidden = false; $('envelope').classList.remove('open'); $('demohint').hidden = !h.endsWith('.demo'); $('early').hidden = $('letter').hidden = true; $('key').value = '';
     $('load').parentElement.hidden = !!incoming;
     let ini = ''; try { ini = decodeURIComponent(incoming.split('.')[1] || '').slice(0, 3); } catch {}
     $('wax').textContent = ini || '✦';
@@ -132,3 +138,31 @@ $('music').onclick = () => {
   $('music').setAttribute('aria-pressed', !!timer);
 };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+// Letter type, emojis, demo and balloons
+function type(double) {
+  if (double !== undefined) { $('double').checked = double; save(); $('result').hidden = true; }
+  const d = $('double').checked;
+  $('bwrap').hidden = !d; if (!d) last = $('a');
+  $('ts').setAttribute('aria-pressed', !d); $('td').setAttribute('aria-pressed', d);
+}
+$('ts').onclick = () => type(false);
+$('td').onclick = () => type(true);
+$('erase').addEventListener('click', () => type());
+addEventListener('hashchange', () => type());
+type();
+document.querySelectorAll('.emoji').forEach(b => b.onclick = () => { last.focus(); document.execCommand('insertText', false, b.textContent); });
+document.querySelectorAll('.demo').forEach(b => b.onclick = async () => {
+  const c = await seal({ to: '💛', from: 'New Year Capsule', a: t('demotext'), b: t('wish'), double: true, date: '', style: 'cream' }, 'brindis');
+  location.hash = `d=${c}.NY.demo`;
+});
+document.querySelectorAll('.festive, #sheet').forEach(box => {
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span'), side = i % 4, at = `${8 + Math.floor(i / 4) * 20}%`;
+    s.className = `balloon c${i % 3}`; s.setAttribute('aria-hidden', 'true');
+    s.style[side < 2 ? 'left' : 'top'] = at;
+    s.style[['top', 'bottom', 'left', 'right'][side]] = '-4px';
+    s.style.animationDelay = `${-i * .4}s`;
+    box.append(s);
+  }
+});

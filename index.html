@@ -29,26 +29,29 @@
   <section>
     <h1 data-i18n="title"></h1>
     <p data-i18n="intro"></p>
+    <button type="button" class="demo gold" data-i18n="demo"></button>
     <div class="clock" role="timer">
       <span id="caption"></span><strong id="left"></strong><span id="passed"></span>
     </div>
   </section>
   <div class="years" id="new" role="img"></div>
 </main>
-<form id="write" class="paper" hidden>
+<form id="write" class="paper festive" hidden>
+<div class="types"><button type="button" id="ts" data-i18n="simple"></button><button type="button" id="td" data-i18n="double"></button><input type="checkbox" id="double" hidden></div>
 <label><span data-i18n="to"></span><input id="to" maxlength="60"></label><label><span data-i18n="from"></span><input id="from" maxlength="60"></label>
-<label class="row"><input type="checkbox" id="double"><span data-i18n="double"></span></label>
-<label><span data-i18n="a"></span><textarea id="a" maxlength="3000" rows="8"></textarea></label><small id="na"></small>
-<label><span data-i18n="b"></span><textarea id="b" maxlength="3000" rows="6"></textarea></label><small id="nb"></small>
-<div><select id="tpl" aria-labelledby="tplh"><option value="" id="tplh" data-i18n="ideas"></option><option value="wish" data-i18n="inspire"></option><option value="thanks" data-i18n="tthanks"></option><option value="goals" data-i18n="tgoals"></option></select><button type="button" id="undo" data-i18n="undo"></button><button type="button" id="redo" data-i18n="redo"></button><button type="button" id="erase" data-i18n="erase"></button></div>
-<label><span data-i18n="secret"></span><input id="secret" type="password" minlength="6" autocomplete="new-password"></label>
-<label><span data-i18n="date"></span><input id="date" type="date"></label><label><span data-i18n="initials"></span><input id="initials" maxlength="3"></label>
-<label><span data-i18n="paper"></span><select id="style"><option value="cream" data-i18n="cream"></option><option value="champ" data-i18n="champ"></option><option value="frame" data-i18n="frame"></option></select></label>
-<button type="button" id="try" data-i18n="try"></button><button type="submit" id="submit" data-i18n="seal"></button>
-<div id="result" hidden><label><span data-i18n="note"></span><textarea id="note" rows="2"></textarea></label><button type="button" id="link" data-i18n="link"></button><button type="button" id="copycode" data-i18n="copycode"></button><button type="button" id="share" data-i18n="share"></button><button type="button" id="file" data-i18n="file"></button><canvas id="qr" hidden role="img" aria-label="QR"></canvas><button type="button" id="qrbtn" data-i18n="qr"></button></div>
+<div><select id="tpl" aria-labelledby="tplh"><option value="" id="tplh" data-i18n="ideas"></option><option value="wish" data-i18n="inspire"></option><option value="thanks" data-i18n="tthanks"></option><option value="goals" data-i18n="tgoals"></option></select></div>
+<div class="emojis"><button type="button" class="emoji" aria-label="🎉">🎉</button><button type="button" class="emoji" aria-label="🥂">🥂</button><button type="button" class="emoji" aria-label="🍾">🍾</button><button type="button" class="emoji" aria-label="🎆">🎆</button><button type="button" class="emoji" aria-label="🎇">🎇</button><button type="button" class="emoji" aria-label="✨">✨</button><button type="button" class="emoji" aria-label="🎊">🎊</button><button type="button" class="emoji" aria-label="🎁">🎁</button><button type="button" class="emoji" aria-label="🎈">🎈</button><button type="button" class="emoji" aria-label="🕛">🕛</button><button type="button" class="emoji" aria-label="🍀">🍀</button><button type="button" class="emoji" aria-label="💛">💛</button></div>
+<label><span data-i18n="a"></span><textarea id="a" maxlength="2000" rows="6"></textarea></label>
+<div class="bar"><small id="na"></small><span><button type="button" id="undo" data-i18n="undo" class="flat"></button><button type="button" id="redo" data-i18n="redo" class="flat"></button><button type="button" id="erase" data-i18n="erase" class="flat"></button></span></div>
+<div id="bwrap"><label><span data-i18n="b"></span><textarea id="b" maxlength="2000" rows="5"></textarea></label><small id="nb"></small></div>
+<div class="two"><label><span data-i18n="secret"></span><input id="secret" minlength="6" autocomplete="off" aria-describedby="hint"><small id="hint" data-i18n="hint"></small></label><label><span data-i18n="date"></span><input id="date" type="date"></label></div>
+<div class="two"><label><span data-i18n="initials"></span><input id="initials" maxlength="3" aria-describedby="ih"><small id="ih" data-i18n="ihint"></small></label><label><span data-i18n="paper"></span><select id="style"><option value="cream" data-i18n="cream"></option><option value="champ" data-i18n="champ"></option><option value="frame" data-i18n="frame"></option></select></label></div>
+<div class="bar"><button type="button" id="try" data-i18n="try" class=""></button><button type="button" class="demo" data-i18n="demo"></button></div>
+<button type="submit" id="submit" class="gold" data-i18n="seal"></button>
+<div id="result" hidden><label><span data-i18n="note"></span><textarea id="note" rows="2"></textarea></label><button type="button" id="link" data-i18n="link" class=""></button><button type="button" id="copycode" data-i18n="copycode" class=""></button><button type="button" id="share" data-i18n="share" class=""></button><button type="button" id="file" data-i18n="file" class=""></button><button type="button" id="qrbtn" data-i18n="qr" class=""></button><canvas id="qr" hidden role="img" aria-label="QR"></canvas></div>
 <p class="status" role="status"></p></form>
 <section id="read" hidden>
-<form id="envelope" class="paper"><div id="wax"></div><label><span data-i18n="secret"></span><input id="key" type="password" autocomplete="off"></label><label><span data-i18n="load"></span><input id="load" type="file" accept=".capsule"></label><button type="submit" id="unlock" data-i18n="unlock"></button><p class="status" role="status"></p></form>
+<form id="envelope" class="paper"><div class="env" aria-hidden="true"><div class="card">✨</div><div class="front"></div><div class="flap"></div><div id="wax"></div></div><p id="demohint" data-i18n="demohint" hidden></p><label><span data-i18n="secret"></span><input id="key" type="password" autocomplete="off"></label><label><span data-i18n="load"></span><input id="load" type="file" accept=".capsule"></label><button type="submit" id="unlock" data-i18n="unlock"></button><p class="status" role="status"></p></form>
 <div id="early" class="paper" hidden><p id="when"></p><button type="button" id="anyway" data-i18n="anyway"></button><button type="button" id="ics" data-i18n="ics"></button></div>
 <div id="letter" hidden><article id="sheet" class="paper"><p id="rto"></p><p id="ra"></p><p id="rb"></p><p id="rfrom"></p></article>
 <div class="actions"><button type="button" id="flip" data-i18n="flip"></button><button type="button" id="reply" data-i18n="reply"></button><button type="button" id="pdf" data-i18n="pdf"></button></div></div></section>
