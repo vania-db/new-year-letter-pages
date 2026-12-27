@@ -119,3 +119,18 @@ dialog{width:min(46rem,96vw);border:1px solid var(--gold);background:#f8ebc6}
 #write{border-radius:1.8rem}
 #write button,#write select{border-radius:.7rem}
 
+button,.cta,#write button,#write select{border-radius:999px}
+button{padding-inline:1.1rem;transition:box-shadow .2s}
+button:hover,.cta:hover{box-shadow:0 4px 14px #6b4a0c55}
+header nav{gap:.4rem;padding:.35rem;background:#fffaf0;border:1px solid #d4af6a;border-radius:2rem}
+header nav a{padding:.45rem 1rem;border-radius:999px;text-decoration:none}
+header nav a:hover,header nav a[aria-current="page"]{background:var(--deep);color:#fff8e6}
+
+#write label>span,#envelope label>span:first-child,label.title{color:#d9a82e;font-weight:700;font-size:1.3rem;letter-spacing:.03em;text-shadow:-1px -1px 0 #4a2f06,1px -1px 0 #4a2f06,-1px 1px 0 #4a2f06,1px 1px 0 #4a2f06}
+
+.creator-links button{background:none;border:0;color:#f8e3a0;font-weight:700}
+
+.filebox{position:relative;gap:.5rem}
+.filebox input{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn{align-self:flex-start;padding:.6rem 1.2rem;border:1px solid var(--gold);border-radius:999px;background:#f5e3b5;cursor:pointer}
+.filebox input:focus-visible+.filebtn{outline:3px solid var(--ink)}

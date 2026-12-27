@@ -237,3 +237,33 @@ $('copycode').onclick = async () => {
 $('file').onclick = () => $('filedlg').showModal();
 $('filecancel').onclick = () => $('filedlg').close();
 $('fileok').onclick = () => { $('filedlg').close(); download('carta.capsule', cipher, 'text/plain'); };
+
+const markNav = () => document.querySelectorAll('header nav a').forEach(a =>
+  a.setAttribute('aria-current', a.hash === location.hash ? 'page' : 'false'));
+addEventListener('hashchange', markNav);
+markNav();
+
+function useTemplate(menu, box) {
+  const k = menu.value;
+  menu.value = '';
+  box.focus();
+  if (k === 'more') {
+    const next = (box.value.match(/^\d+\./gm) || []).length + 1;
+    box.setSelectionRange(box.value.length, box.value.length);
+    document.execCommand('insertText', false, `${box.value ? '\n' : ''}${next}. `);
+  } else if (k) {
+    box.select();
+    document.execCommand(k === 'zero' ? 'delete' : 'insertText', false, k === 'zero' ? null : t(k));
+  }
+}
+$('tpl').onchange = () => useTemplate($('tpl'), $('a'));
+$('tplb').onchange = () => useTemplate($('tplb'), $('b'));
+$('undo2').onclick = () => { $('b').focus(); document.execCommand('undo'); };
+$('redo2').onclick = () => { $('b').focus(); document.execCommand('redo'); };
+$('clearb').onclick = () => { $('b').focus(); $('b').select(); document.execCommand('delete'); };
+
+document.querySelectorAll('.how').forEach(b => b.onclick = () => $('howdlg').showModal());
+$('howclose').onclick = () => $('howdlg').close();
+
+$('load').addEventListener('change', () => { $('filename').textContent = $('load').files[0]?.name || ''; });
+addEventListener('hashchange', () => { $('load').value = ''; $('filename').textContent = ''; });

@@ -16,3 +16,28 @@ Object.assign(texts.en, { createdBy:'Created by', services:'IT services and web 
 Object.assign(texts.es, { zero:'Empezar desde cero', copiedcode:'Se ha copiado correctamente.', ok:'He entendido' });
 Object.assign(texts.fr, { zero:'Partir de zéro', copiedcode:'Copié avec succès.', ok:'J’ai compris' });
 Object.assign(texts.en, { zero:'Start from scratch', copiedcode:'Copied successfully.', ok:'I understand' });
+
+Object.assign(texts.es, {
+  choose:'Elige una plantilla', list12:'Lista de 12 deseos', toasts:'Lista de brindis', more:'Añadir uno más', clearb:'Borrar este texto',
+  hint:'Ejemplo: aniversario, fecha especial, apodo, etc. (mínimo 6 caracteres). Este código servirá para que tu destinatario pueda abrir tu carta: no olvides enviárselo.',
+  twelve:'12 deseos para tu nuevo comienzo de año:\n1. Amor\n2. Salud\n3. Paz\n4. Alegría\n5. Prosperidad\n6. Familia\n7. Amistad\n8. Éxito\n9. Abundancia\n10. Sabiduría\n11. Aventuras\n12. Gratitud',
+  six:'Celebro este año por permitirnos:\n1. Que permanezcas en mi vida\n2. Cuidar nuestra salud\n3. Compartir risas\n4. Alcanzar nuevos logros\n5. Aprender de lo difícil\n6. Crear recuerdos juntos',
+  how:'Cómo funciona', s1:'Elige carta simple o doble y escríbela. Puedes usar plantillas y emojis.', s2:'Crea un código secreto y, si quieres, una fecha e iniciales.', s3:'Pulsa «Sellar mi carta».', s4:'Comparte el enlace, el QR o el archivo, y envía el código aparte.', s5:'Tu destinatario abre el sobre con el código. Después puede responder o guardar la carta en PDF.', s6:'Tu carta va cifrada. Sin el código no se puede recuperar.',
+  pick:'Elegir archivo', loadhelp:'El archivo .capsule te lo envía quien escribió la carta, con el botón «Guardar archivo». Descárgalo, elígelo aquí, escribe el código y abre el sobre.'
+});
+Object.assign(texts.fr, {
+  choose:'Choisissez un modèle', list12:'Liste de 12 vœux', toasts:'Liste de toasts', more:'En ajouter un', clearb:'Effacer ce texte',
+  hint:'Exemple : anniversaire, date spéciale, surnom, etc. (6 caractères minimum). Ce code permettra à votre destinataire d’ouvrir la lettre : n’oubliez pas de le lui envoyer.',
+  twelve:'12 vœux pour ce nouveau départ :\n1. Amour\n2. Santé\n3. Paix\n4. Joie\n5. Prospérité\n6. Famille\n7. Amitié\n8. Réussite\n9. Abondance\n10. Sagesse\n11. Aventures\n12. Gratitude',
+  six:'Je célèbre cette année qui nous a permis de :\n1. Rester dans la vie l’un de l’autre\n2. Prendre soin de notre santé\n3. Partager des rires\n4. Réussir de nouvelles choses\n5. Apprendre des moments difficiles\n6. Créer des souvenirs',
+  how:'Comment ça marche', s1:'Choisissez une lettre simple ou double et écrivez-la. Vous pouvez utiliser des modèles et des émojis.', s2:'Créez un code secret et, si vous voulez, une date et des initiales.', s3:'Appuyez sur « Sceller ma lettre ».', s4:'Partagez le lien, le QR ou le fichier, et envoyez le code à part.', s5:'Votre destinataire ouvre l’enveloppe avec le code. Il peut ensuite répondre ou enregistrer la lettre en PDF.', s6:'Votre lettre est chiffrée. Sans le code, elle est irrécupérable.',
+  pick:'Choisir un fichier', loadhelp:'Le fichier .capsule vous est envoyé par l’auteur de la lettre, grâce au bouton « Enregistrer le fichier ». Téléchargez-le, choisissez-le ici, saisissez le code et ouvrez l’enveloppe.'
+});
+Object.assign(texts.en, {
+  choose:'Choose a template', list12:'List of 12 wishes', toasts:'Toast list', more:'Add one more', clearb:'Clear this text',
+  hint:'Example: anniversary, special date, nickname, etc. (at least 6 characters). Your recipient needs this code to open the letter, so remember to send it.',
+  twelve:'12 wishes for your new beginning:\n1. Love\n2. Health\n3. Peace\n4. Joy\n5. Prosperity\n6. Family\n7. Friendship\n8. Success\n9. Abundance\n10. Wisdom\n11. Adventure\n12. Gratitude',
+  six:'I celebrate this year for letting us:\n1. Stay in each other’s lives\n2. Look after our health\n3. Share laughter\n4. Reach new goals\n5. Learn from hard times\n6. Make memories together',
+  how:'How it works', s1:'Choose a simple or double letter and write it. You can use templates and emojis.', s2:'Create a secret code and, if you like, a date and initials.', s3:'Press “Seal my letter”.', s4:'Share the link, QR code or file, and send the code separately.', s5:'Your recipient opens the envelope with the code, then can reply or save the letter as a PDF.', s6:'Your letter is encrypted. Without the code it cannot be recovered.',
+  pick:'Choose file', loadhelp:'The .capsule file comes from the letter’s author, using the “Save file” button. Download it, choose it here, enter the code and open the envelope.'
+});
