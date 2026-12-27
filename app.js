@@ -45,3 +45,7 @@ $('calm').onclick = () => { calm = !calm; store.set('calm', calm); apply(); };
 
 apply();
 setInterval(tick, 1000);
+
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  history.replaceState(null, '', location.pathname + location.hash);
+}));
