@@ -267,3 +267,43 @@ $('howclose').onclick = () => $('howdlg').close();
 
 $('load').addEventListener('change', () => { $('filename').textContent = $('load').files[0]?.name || ''; });
 addEventListener('hashchange', () => { $('load').value = ''; $('filename').textContent = ''; });
+
+$('flip').onclick = () => {
+  const sheet = $('sheet');
+  const swap = () => { face = 1 - face; turn(); };
+  if (document.documentElement.classList.contains('calm')) return swap();
+  $('flip').disabled = true;
+  sheet.classList.remove('opening');
+  sheet.classList.add('turn');
+  setTimeout(swap, 700);
+  setTimeout(() => { sheet.classList.remove('turn'); $('flip').disabled = false; }, 1400);
+};
+
+async function tell(text, key) {
+  let box = $('copied');
+  if (!box) { box = document.createElement('small'); box.id = 'copied'; box.className = 'line'; $('copycode').after(box); }
+  box.setAttribute('role', 'status');
+  try { await navigator.clipboard.writeText(text); } catch { key = 'nocopy'; }
+  box.dataset.i18n = key;
+  box.textContent = t(key);
+}
+$('link').onclick = () => tell(url(), 'linkmsg');
+$('copycode').onclick = () => tell($('secret').value, 'codemsg');
+
+const sealLetter = $('write').onsubmit;
+$('write').onsubmit = async e => {
+  await sealLetter(e);
+  if ($('result').hidden) return;
+  const wait = document.documentElement.classList.contains('calm') ? 0 : 2300;
+  setTimeout(() => { $('sentmsg').textContent = ''; $('sentdlg').showModal(); }, wait);
+};
+$('sentok').onclick = () => $('sentdlg').close();
+$('sendboth').onclick = async () => {
+  const text = `${$('note').value}\n${url()}\n${t('codelabel')}: ${$('secret').value}`;
+  try {
+    if (navigator.share) await navigator.share({ text });
+    else { await navigator.clipboard.writeText(text); $('sentmsg').textContent = t('allcopied'); }
+  } catch {}
+};
+
+

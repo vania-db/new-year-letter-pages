@@ -134,3 +134,11 @@ header nav a:hover,header nav a[aria-current="page"]{background:var(--deep);colo
 .filebox input{position:absolute;opacity:0;width:1px;height:1px}
 .filebtn{align-self:flex-start;padding:.6rem 1.2rem;border:1px solid var(--gold);border-radius:999px;background:#f5e3b5;cursor:pointer}
 .filebox input:focus-visible+.filebtn{outline:3px solid var(--ink)}
+
+#sheet.turn{animation:holo 1.4s ease-in-out}
+#sheet.turn::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 20%,#7ff6 35%,#f9f8 45%,#ff99 55%,#9fc7 65%,transparent 80%);background-size:300% 100%;mix-blend-mode:multiply;animation:shine 1.4s ease-in-out}
+@keyframes holo{0%{transform:perspective(70rem) rotateY(0)}49.9%{transform:perspective(70rem) rotateY(90deg) scale(1.06);box-shadow:0 0 45px #8ef,0 0 80px #f9d}50%{transform:perspective(70rem) rotateY(-90deg) scale(1.06);box-shadow:0 0 45px #f9d,0 0 80px #8ef}100%{transform:perspective(70rem) rotateY(0)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+
+dialog{border-radius:1.5rem;color:var(--ink);padding:1.5rem}
+
