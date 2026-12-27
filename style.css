@@ -126,7 +126,7 @@ header nav{gap:.4rem;padding:.35rem;background:#fffaf0;border:1px solid #d4af6a;
 header nav a{padding:.45rem 1rem;border-radius:999px;text-decoration:none}
 header nav a:hover,header nav a[aria-current="page"]{background:var(--deep);color:#fff8e6}
 
-#write label>span,#envelope label>span:first-child,label.title{color:#b97e27;font-weight:700;font-size:1.3rem;letter-spacing:.03em;text-shadow:-1px -1px 0 #2f2a1d,1px -1px 0 #2f2a1d,-1px 1px 0 #2f2a1d,1px 1px 0 #2f2a1d}
+#write label>span,#envelope label>span:first-child,label.title{color:#2f2a1d;font-weight:700;font-size:1.3rem;letter-spacing:.03em;text-shadow:-1px -1px 0 #2f2a1d,1px -1px 0 #2f2a1d,-1px 1px 0 #2f2a1d,1px 1px 0 #2f2a1d}
 
 .creator-links button{background:none;border:0;color:#f8e3a0;font-weight:700}
 
