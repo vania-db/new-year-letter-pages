@@ -50,3 +50,11 @@ Object.assign(texts.es, { faq:'Preguntas frecuentes', q1:'¿Qué pasa si olvido 
 Object.assign(texts.fr, { faq:'Questions fréquentes', q1:'Et si j’oublie le code ?', r1:'La lettre est irrécupérable. Il faudra en créer une autre.', q2:'Pourquoi mon QR ne marche-t-il pas ?', r2:'Créez-le depuis le site publié. Si la lettre est très longue, utilisez le lien ou le fichier.', q3:'Qui peut lire ma lettre ?', r3:'Toute personne ayant le lien ou le fichier, ainsi que le code.', q4:'Peut-on l’ouvrir avant la date ?', r4:'Oui. La date n’est qu’une suggestion.' });
 Object.assign(texts.en, { faq:'FAQ', q1:'What if I forget the code?', r1:'The letter cannot be recovered. You will need to write a new one.', q2:'Why does my QR code not work?', r2:'Create it from the published site. If the letter is very long, use the link or file.', q3:'Who can read my letter?', r3:'Anyone who has the link or file and also the code.', q4:'Can it be opened before the date?', r4:'Yes. The date is only a suggestion.' });
 
+Object.assign(texts.es, { love:'Con cariño,' });
+Object.assign(texts.fr, { love:'Avec toute mon affection,' });
+Object.assign(texts.en, { love:'With love,' });
+
+Object.assign(texts.es, { ics:'Calendario de Apple / Outlook' });
+Object.assign(texts.fr, { ics:'Calendrier Apple / Outlook' });
+Object.assign(texts.en, { ics:'Apple Calendar / Outlook' });
+

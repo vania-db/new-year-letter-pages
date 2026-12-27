@@ -77,8 +77,7 @@ const page = text => {
 $('pdf').onclick = () => {
   const list = [`${letter.to}\n\n${letter.a}`];
   if (letter.double) list.push(letter.b);
-  list[list.length - 1] += `\n\n${letter.from}`;
-  $('pages').replaceChildren(...list.map(page)); $('dlg').showModal();
+  if (letter.from) list[list.length - 1] += `\n\n${t('love')}\n${letter.from}`;  $('pages').replaceChildren(...list.map(page)); $('dlg').showModal();
 };
 $('close').onclick = () => $('dlg').close();
 $('doprint').onclick = () => { $('printarea').replaceChildren(...[...$('pages').children].map(n => n.cloneNode(true))); $('dlg').close(); Promise.all([...$('printarea').querySelectorAll('img')].map(i => i.decode())).finally(() => print()); };
@@ -408,3 +407,27 @@ toast = () => { applause(); showToast(); };
 $('faqbtn').onclick = () => $('faqdlg').showModal();
 $('faqclose').onclick = () => $('faqdlg').close();
 
+toast = () => {
+  if (document.documentElement.classList.contains('calm')) return;
+  if (audio) applause();
+  const dlg = $('logodlg'), img = $('logobig');
+  dlg.querySelectorAll('.spark').forEach(s => s.remove());
+  img.src = 'assets/3d/glasses-3d.png';
+  $('logoclose').hidden = true;
+  dlg.showModal();
+  boom();
+  setTimeout(() => {
+    dlg.close();
+    img.src = 'assets/3d/logo-new-year.png';
+    $('logoclose').hidden = false;
+  }, 2200);
+};
+
+$('gcal').onclick = () => {
+  const start = letter.date.replaceAll('-', '');
+  const next = new Date(`${letter.date}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  const end = next.toISOString().slice(0, 10).replaceAll('-', '');
+  const params = new URLSearchParams({ action: 'TEMPLATE', text: 'New Year Capsule', dates: `${start}/${end}` });
+  window.open(`https://calendar.google.com/calendar/render?${params}`, '_blank', 'noopener');
+};
