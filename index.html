@@ -15,9 +15,11 @@
 <script type="module" src="letter.js"></script>
 </head>
 <body>
+<button type="button" class="skip" data-i18n="skip"></button>  
 <canvas id="sky" aria-hidden="true"></canvas>
 <header>
   <span class="brand"><img src="assets/3d/logo-new-year.png" alt="" width="48" height="48"> New Year Capsule</span>
+  <button type="button" id="burger" aria-expanded="false" data-i18n="menu"></button>
   <div>
     <button data-lang="es">ES</button><button data-lang="fr">FR</button><button data-lang="en">EN</button>
     <button id="calm" data-i18n="calm" aria-pressed="false"></button>
@@ -30,6 +32,7 @@
     <h1 data-i18n="title"></h1>
     <p data-i18n="intro"></p>
     <button type="button" class="demo gold" data-i18n="demo"></button>
+    <a class="gold cta" href="#write" data-i18n="start"></a>
     <div class="clock" role="timer">
       <span id="caption"></span><strong id="left"></strong><span id="passed"></span>
     </div>
@@ -48,9 +51,10 @@
 <div class="two"><label><span data-i18n="initials"></span><input id="initials" maxlength="3" aria-describedby="ih"><small id="ih" data-i18n="ihint"></small></label><label><span data-i18n="paper"></span><select id="style"><option value="cream" data-i18n="cream"></option><option value="champ" data-i18n="champ"></option><option value="frame" data-i18n="frame"></option></select></label></div>
 <div class="bar"><button type="button" id="try" data-i18n="try" class=""></button><button type="button" class="demo" data-i18n="demo"></button></div>
 <button type="submit" id="submit" class="gold" data-i18n="seal"></button>
-<div id="result" hidden><label><span data-i18n="note"></span><textarea id="note" rows="2"></textarea></label><button type="button" id="link" data-i18n="link" class=""></button><button type="button" id="copycode" data-i18n="copycode" class=""></button><button type="button" id="share" data-i18n="share" class=""></button><button type="button" id="file" data-i18n="file" class=""></button><button type="button" id="qrbtn" data-i18n="qr" class=""></button><canvas id="qr" hidden role="img" aria-label="QR"></canvas></div>
+<div id="result" hidden><label><span data-i18n="note"></span><textarea id="note" rows="2"></textarea></label><button type="button" id="link" data-i18n="link" class=""></button> <small id="copied" class="line" role="status"></small><small id="longnote" class="line" role="status"></small> <button type="button" id="copycode" data-i18n="copycode" class=""></button><button type="button" id="share" data-i18n="share" class=""></button><button type="button" id="file" data-i18n="file" class=""></button> <button type="button" id="help" aria-expanded="false" aria-controls="helptext"><span aria-hidden="true">?</span><span class="sr" data-i18n="filewhat"></span></button><small id="helptext" class="line" data-i18n="filehelp" hidden></small> <button type="button" id="qrbtn" data-i18n="qr" class=""></button><canvas id="qr" hidden role="img" aria-label="QR"></canvas><div id="qractions" class="line" hidden><button type="button" id="qrshare" data-i18n="qrshare"></button><button type="button" id="qrsave" data-i18n="qrsave"></button><button type="button" id="qrcopy" data-i18n="qrcopy"></button><small id="qrmsg" role="status"></small></div></div>
 <p class="status" role="status"></p></form>
 <section id="read" hidden>
+<button type="button" id="back" data-i18n="back"></button>
 <form id="envelope" class="paper"><div class="env" aria-hidden="true"><div class="card">✨</div><div class="front"></div><div class="flap"></div><div id="wax"></div></div><p id="demohint" data-i18n="demohint" hidden></p><label><span data-i18n="secret"></span><input id="key" type="password" autocomplete="off"></label><label><span data-i18n="load"></span><input id="load" type="file" accept=".capsule"></label><button type="submit" id="unlock" data-i18n="unlock"></button><p class="status" role="status"></p></form>
 <div id="early" class="paper" hidden><p id="when"></p><button type="button" id="anyway" data-i18n="anyway"></button><button type="button" id="ics" data-i18n="ics"></button></div>
 <div id="letter" hidden><article id="sheet" class="paper"><p id="rto"></p><p id="ra"></p><p id="rb"></p><p id="rfrom"></p></article>

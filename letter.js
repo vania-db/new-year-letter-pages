@@ -166,3 +166,61 @@ document.querySelectorAll('.festive, #sheet').forEach(box => {
     box.append(s);
   }
 });
+
+let prevHash = '';
+addEventListener('hashchange', e => { prevHash = new URL(e.oldURL).hash; });
+$('back').onclick = () => { location.hash = prevHash; };
+
+function info(el, key) {
+  if (key) el.dataset.i18n = key; else delete el.dataset.i18n;
+  el.textContent = key ? t(key) : '';
+}
+const copyMsg = async s => {
+  try { await navigator.clipboard.writeText(s); info($('copied'), 'copied'); }
+  catch { info($('copied'), 'nocopy'); }
+};
+$('link').onclick = () => copyMsg(url());
+$('copycode').onclick = () => copyMsg($('secret').value);
+new MutationObserver(() => {
+  info($('copied'));
+  const size = url().length;
+  info($('longnote'), size > 2900 ? 'toolong' : size > 1000 ? 'longqr' : '');
+}).observe($('result'), { attributeFilter: ['hidden'] });
+
+$('help').onclick = () => {
+  $('helptext').hidden = !$('helptext').hidden;
+  $('help').setAttribute('aria-expanded', !$('helptext').hidden);
+};
+
+const qrBlob = () => {
+  const bin = atob($('qr').toDataURL('image/png').split(',')[1]);
+  return new Blob([Uint8Array.from(bin, c => c.charCodeAt(0))], { type: 'image/png' });
+};
+const qrFile = () => new File([qrBlob()], 'carta-qr.png', { type: 'image/png' });
+new MutationObserver(() => {
+  $('qractions').hidden = $('qr').hidden;
+  info($('qrmsg'));
+  if (!$('qr').hidden) $('qrshare').hidden = !navigator.canShare?.({ files: [qrFile()] });
+}).observe($('qr'), { attributeFilter: ['hidden'] });
+$('qrcopy').hidden = !window.ClipboardItem;
+$('qrshare').onclick = () => navigator.share({ files: [qrFile()] }).catch(() => {});
+$('qrsave').onclick = () => {
+  const a = document.createElement('a');
+  a.href = $('qr').toDataURL('image/png'); a.download = 'carta-qr.png'; a.click();
+};
+$('qrcopy').onclick = async () => {
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': qrBlob() })]); info($('qrmsg'), 'copied'); }
+  catch { info($('qrmsg'), 'nocopy'); }
+};
+
+const header = document.querySelector('header');
+const menu = open => { header.classList.toggle('menu-open', open); $('burger').setAttribute('aria-expanded', open); };
+$('burger').onclick = () => menu(!header.classList.contains('menu-open'));
+addEventListener('hashchange', () => menu(false));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && header.classList.contains('menu-open')) { menu(false); $('burger').focus(); }
+});
+document.querySelector('.skip').onclick = () => {
+  const view = ['homeview', 'write', 'read'].map($).find(v => !v.hidden);
+  view.tabIndex = -1; view.focus();
+};

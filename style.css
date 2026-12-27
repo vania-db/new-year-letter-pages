@@ -85,3 +85,27 @@ dialog{width:min(46rem,96vw);border:1px solid var(--gold);background:#f8ebc6}
 .ptext.mid{font-size:2.5cqw}.ptext.long{font-size:1.9cqw;line-height:1.35}
 @page{size:A4;margin:0}
 @media print{html,body{margin:0;padding:0;background:none;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body>:not(#printarea){display:none!important}#printarea{display:block}.page{width:210mm;height:296mm;margin:0;overflow:hidden}.page+.page{break-before:page}}
+
+.cta{display:flex;align-items:center;width:fit-content;margin:1rem auto;border:1px solid var(--gold);text-decoration:none}
+
+.page.frame{border:0}
+.page.champ::after,.page.frame::after{content:"";position:absolute;inset:18.5% 10% 8.5%;pointer-events:none}
+.page.champ::after{background:#e9c96f;mix-blend-mode:multiply;opacity:.35}
+.page.frame::after{border:1.5cqw double var(--gold)}
+
+.line{flex-basis:100%}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+#burger{display:none}
+.skip{position:absolute;left:-999rem}.skip:focus{left:.5rem;top:.5rem;z-index:20}
+@media screen and (max-width:45rem){
+  header{padding:.5rem 1rem}
+  .brand{font-size:1.5rem}
+  #burger{display:block}
+  header>div,header>nav{display:none;width:100%}
+  header.menu-open>div,header.menu-open>nav{display:flex;flex-wrap:wrap;justify-content:center}
+  header.menu-open>nav{flex-direction:column;gap:.5rem}
+  nav a{padding:.6rem}
+  .paper{padding:2.2rem 1.4rem}
+}
