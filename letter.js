@@ -306,4 +306,30 @@ $('sendboth').onclick = async () => {
   } catch {}
 };
 
+function boom() {
+  const colors = ['#ffe9a3', '#d4a640', '#fff', '#ff9ecb', '#9ee8ff'];
+  for (let b = 0; b < 6; b++) {
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('span');
+      const angle = i / 24 * Math.PI * 2, r = 70 + Math.random() * 80;
+      s.className = 'spark';
+      s.setAttribute('aria-hidden', 'true');
+      s.style.left = `${[18, 80, 25, 75, 50, 50][b]}%`;
+      s.style.top = `${[22, 18, 75, 72, 12, 86][b]}%`;
+      s.style.background = colors[(b + i) % colors.length];
+      s.style.animationDelay = `${b * .25}s`;
+      s.style.setProperty('--x', `${Math.cos(angle) * r}px`);
+      s.style.setProperty('--y', `${Math.sin(angle) * r}px`);
+      $('logodlg').append(s);
+    }
+  }
+}
+$('logo').onclick = () => {
+  $('logodlg').querySelectorAll('.spark').forEach(s => s.remove());
+  $('logodlg').showModal();
+  if (!document.documentElement.classList.contains('calm')) boom();
+};
+$('logoclose').onclick = () => $('logodlg').close();
+$('logodlg').onclick = e => { if (e.target === $('logodlg')) $('logodlg').close(); };
+
 
