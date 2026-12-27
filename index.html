@@ -1,380 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';"
-  />
-  <link rel="icon" type="image/png" href="./assets/3d/logo-new-year.png" />
-  
-  <title>New Year Capsule — Carta de Año Nuevo 3D</title>
-  
-  <link rel="stylesheet" href="./style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>New Year Capsule</title>
+<link rel="icon" href="assets/3d/logo-new-year.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<script defer src="qrcode.js"></script>
+<script type="module" src="scene.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="letter.js"></script>
 </head>
 <body>
-  <div id="reading-progress" class="reading-progress no-print" aria-hidden="true"></div>
-  <canvas id="scene-3d" class="no-print" aria-hidden="true"></canvas>
-  <div class="holo-grid no-print" aria-hidden="true"></div>
-
-  <!-- Barra de menú fija en todas las vistas -->
-  <header class="top-navbar no-print" role="banner">
-    <a href="./index.html" class="nav-brand" id="nav-brand-link">
-      <span class="nav-logo" aria-hidden="true">
-        <img src="./assets/3d/logo-new-year.png" alt="" class="nav-logo-img" />
-      </span>
-
-      <span class="nav-brand-text">New Year Capsule</span>
-    </a>
-
-    <nav class="nav-links" aria-label="Menú principal">
-      <button type="button" class="nav-btn" id="nav-home-btn" data-i18n="navHome">
-        Menú principal
-      </button>
-      <button type="button" class="nav-btn" id="nav-create-btn" data-i18n="navCreate">
-        Crear carta
-      </button>
-      <button type="button" class="nav-btn nav-btn-accent" id="nav-code-btn" data-i18n="navHaveCode">
-        Tengo un código
-      </button>
-    </nav>
-  </header>
-
-  <main class="stage-3d">
-    <div class="top-controls no-print">
-      <div class="lang-switch" role="group" aria-label="Traduction / Idioma">
-        <span class="lang-label" id="lang-label-text">Traduction:</span>
-        <button type="button" class="lang-btn active" data-lang="es">ES</button>
-        <button type="button" class="lang-btn" data-lang="fr">FR</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>
-
-      <div class="control-pills">
-        <button id="calm-btn" type="button" class="chip-control" aria-pressed="false" data-i18n="calmOff">
-          ✨ Modo calma OFF
-        </button>
-        <button id="music-btn" type="button" class="chip-control" aria-pressed="false">
-          🔇 Música OFF
-        </button>
-      </div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <span class="brand"><img src="assets/3d/logo-new-year.png" alt="" width="48" height="48"> New Year Capsule</span>
+  <div>
+    <button data-lang="es">ES</button><button data-lang="fr">FR</button><button data-lang="en">EN</button>
+    <button id="calm" data-i18n="calm" aria-pressed="false"></button>
+  </div>
+<nav><a href="#" data-i18n="home"></a><a href="#write" data-i18n="write"></a><a href="#code" data-i18n="code"></a><button id="music" data-i18n="music" aria-pressed="false"></button></nav>
+</header>
+<main id="homeview">
+  <div class="years" id="old" role="img"></div>
+  <section>
+    <h1 data-i18n="title"></h1>
+    <p data-i18n="intro"></p>
+    <div class="clock" role="timer">
+      <span id="caption"></span><strong id="left"></strong><span id="passed"></span>
     </div>
+  </section>
+  <div class="years" id="new" role="img"></div>
+</main>
+<form id="write" class="paper" hidden>
+<label><span data-i18n="to"></span><input id="to" maxlength="60"></label><label><span data-i18n="from"></span><input id="from" maxlength="60"></label>
+<label class="row"><input type="checkbox" id="double"><span data-i18n="double"></span></label>
+<label><span data-i18n="a"></span><textarea id="a" maxlength="3000" rows="8"></textarea></label><small id="na"></small>
+<label><span data-i18n="b"></span><textarea id="b" maxlength="3000" rows="6"></textarea></label><small id="nb"></small>
+<div><select id="tpl" aria-labelledby="tplh"><option value="" id="tplh" data-i18n="ideas"></option><option value="wish" data-i18n="inspire"></option><option value="thanks" data-i18n="tthanks"></option><option value="goals" data-i18n="tgoals"></option></select><button type="button" id="undo" data-i18n="undo"></button><button type="button" id="redo" data-i18n="redo"></button><button type="button" id="erase" data-i18n="erase"></button></div>
+<label><span data-i18n="secret"></span><input id="secret" type="password" minlength="6" autocomplete="new-password"></label>
+<label><span data-i18n="date"></span><input id="date" type="date"></label><label><span data-i18n="initials"></span><input id="initials" maxlength="3"></label>
+<label><span data-i18n="paper"></span><select id="style"><option value="cream" data-i18n="cream"></option><option value="champ" data-i18n="champ"></option><option value="frame" data-i18n="frame"></option></select></label>
+<button type="button" id="try" data-i18n="try"></button><button type="submit" id="submit" data-i18n="seal"></button>
+<div id="result" hidden><label><span data-i18n="note"></span><textarea id="note" rows="2"></textarea></label><button type="button" id="link" data-i18n="link"></button><button type="button" id="copycode" data-i18n="copycode"></button><button type="button" id="share" data-i18n="share"></button><button type="button" id="file" data-i18n="file"></button><canvas id="qr" hidden role="img" aria-label="QR"></canvas><button type="button" id="qrbtn" data-i18n="qr"></button></div>
+<p class="status" role="status"></p></form>
+<section id="read" hidden>
+<form id="envelope" class="paper"><div id="wax"></div><label><span data-i18n="secret"></span><input id="key" type="password" autocomplete="off"></label><label><span data-i18n="load"></span><input id="load" type="file" accept=".capsule"></label><button type="submit" id="unlock" data-i18n="unlock"></button><p class="status" role="status"></p></form>
+<div id="early" class="paper" hidden><p id="when"></p><button type="button" id="anyway" data-i18n="anyway"></button><button type="button" id="ics" data-i18n="ics"></button></div>
+<div id="letter" hidden><article id="sheet" class="paper"><p id="rto"></p><p id="ra"></p><p id="rb"></p><p id="rfrom"></p></article>
+<div class="actions"><button type="button" id="flip" data-i18n="flip"></button><button type="button" id="reply" data-i18n="reply"></button><button type="button" id="pdf" data-i18n="pdf"></button></div></div></section>
 
-    <div class="side-spheres no-print" aria-hidden="true">
-       <span id="prev-year" class="sphere-badge"></span>
-       <span id="curr-year" class="sphere-badge"></span>
-    </div>
-
-
-    <!-- VISTA 1: CREAR CARTA -->
-    <section id="creator-view" class="holo-frame hidden">
-      <div class="midnight-sheet creator-sheet">
-        <div class="year-medallion" aria-hidden="true">
-          <span id="medallion-year">2027</span>
-        </div>
-
-        <header class="sheet-header">
-          <span class="holo-tag" data-i18n="badgeTag">✦ CÁPSULA DE AÑO NUEVO 3D</span>
-          <h1 data-i18n="title">Carta de Año Nuevo</h1>
-          <p class="sheet-subtitle" data-i18n="subtitle">
-            Crea una carta simple o una doble carta giratoria (Balance + Brindis) con código secreto y PDF editorial.
-          </p>
-        </header>
-
-        <form id="letter-form" class="form-stack">
-          <div class="mode-toggle" role="group" aria-label="Formato de carta">
-            <button type="button" class="mode-btn active" id="mode-simple-btn" data-mode="simple" data-i18n="modeSimple">
-              Carta simple
-            </button>
-            <button type="button" class="mode-btn" id="mode-double-btn" data-mode="double" data-i18n="modeDouble">
-              Doble carta giratoria
-            </button>
-          </div>
-
-          <div class="grid-2">
-            <div class="input-group">
-              <label for="recipient" data-i18n="labelTo">Para</label>
-              <input id="recipient" type="text" maxlength="80" required />
-            </div>
-            <div class="input-group">
-              <label for="sender" data-i18n="labelFrom">De parte de</label>
-              <input id="sender" type="text" maxlength="80" required />
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="input-group">
-              <label for="secret-code" data-i18n="labelCode">Código secreto</label>
-              <input id="secret-code" type="text" maxlength="32" required />
-              <small class="field-hint" data-i18n="codeExample">
-                Ejemplo: aniversario, fecha especial, apodo, etc.
-              </small>
-            </div>
-            <div class="input-group">
-              <label for="year-select" data-i18n="labelYear">Año en las esferas 3D</label>
-              <select id="year-select"></select>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="input-group">
-              <label for="unlock-date" data-i18n="labelUnlockDate">Abrir a partir de (opcional)</label>
-              <input id="unlock-date" type="date" />
-            </div>
-            <div class="input-group">
-              <label for="word-of-year" data-i18n="labelWordYear">Palabra del año (opcional)</label>
-              <input id="word-of-year" type="text" maxlength="30" />
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label for="template-select" data-i18n="labelInspiration">Inspiración inicial</label>
-            <select id="template-select">
-              <option value="" data-i18n="optScratch">Escribir desde cero</option>
-              <option value="gratitud" data-i18n="optGratitude">Gratitud por el año</option>
-              <option value="propositos" data-i18n="optGoals">Propósitos compartidos</option>
-              <option value="distancia" data-i18n="optDistance">Reencuentro a distancia</option>
-              <option value="wishes" data-i18n="optWishes">Deseos para el nuevo año</option>
-
-            </select>
-          </div>
-
-          <!-- Bloque 1: Carta simple o Balance -->
-          <div class="input-group">
-            <div class="label-flex">
-              <label for="message" id="message-label" data-i18n="labelMessageSimple">Mensaje de Año Nuevo</label>
-              <div class="editor-tools">
-                <button id="undo-btn" type="button" class="history-btn" title="Undo (Ctrl+Z)" disabled>↩</button>
-                <button id="redo-btn" type="button" class="history-btn" title="Redo (Ctrl+Y)" disabled>↪</button>
-                <span id="char-counter" class="mini-note">0 / 4500</span>
-              </div>
-            </div>
-            <textarea id="message" rows="6" maxlength="4500" required></textarea>
-          </div>
-
-          <!-- Bloque 2: Brindis (solo en modo doble giratorio) -->
-          <div class="input-group hidden" id="toast-group">
-            <div class="label-flex">
-              <label for="message-toast" data-i18n="labelMessageToast">Brindis y deseos para el nuevo año</label>
-              <span id="char-counter-toast" class="mini-note">0 / 2500</span>
-            </div>
-            <textarea id="message-toast" rows="5" maxlength="2500"></textarea>
-          </div>
-
-          <div class="form-subrow">
-            <span class="shortcut-hint" data-i18n="shortcut">Atajo: Ctrl/Cmd + Enter</span>
-            <button id="clear-draft-btn" type="button" class="link-btn" data-i18n="clearDraft">
-              Limpiar borrador
-            </button>
-          </div>
-
-          <div class="cta-row">
-            <button type="submit" class="btn-gold-primary" data-i18n="btnGenerate">
-              Generar enlace de cápsula
-            </button>
-            <button id="demo-btn" type="button" class="btn-champagne-outline" data-i18n="btnDemo">
-              🎯 Probar carta demo
-            </button>
-          </div>
-        </form>
-
-        <p id="creator-error" class="error-text hidden"></p>
-
-        <div id="share-box" class="share-box hidden">
-          <p class="share-heading" data-i18n="shareHeading">Enlace listo para compartir</p>
-          <div class="share-row">
-            <input id="share-link" type="text" readonly />
-          </div>
-
-          <div class="input-group share-note-group">
-            <label for="share-note" data-i18n="shareNoteLabel">Nota previa al compartir</label>
-            <input id="share-note" type="text" maxlength="180" />
-          </div>
-
-          <div class="share-actions-grid">
-            <button id="copy-link-btn" type="button" class="btn-copy" data-i18n="btnCopyLink">
-              Copiar enlace
-            </button>
-            <button id="copy-code-btn" type="button" class="btn-copy-alt" data-i18n="btnCopyCode">
-              Copiar código
-            </button>
-            <button id="share-native-btn" type="button" class="btn-share-native" data-i18n="btnShareNative">
-              Compartir
-            </button>
-          </div>
-
-          <div class="social-share-row">
-            <a id="share-whatsapp" class="social-btn whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a id="share-email" class="social-btn email" data-i18n="shareEmail">Correo</a>
-            <a id="share-facebook" class="social-btn facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
-          </div>
-
-          <p id="url-length-warning" class="url-warning hidden"></p>
-          <p id="share-feedback" class="share-feedback hidden"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISTA 2: LECTURA / DESBLOQUEO -->
-    <section id="viewer-view" class="holo-frame hidden">
-      <!-- Paso A: Bloqueo por código (+ fecha opcional) -->
-      <div id="lock-screen" class="midnight-sheet compact-sheet">
-        <div class="year-medallion small" aria-hidden="true">
-          <span id="lock-medallion-year">2027</span>
-        </div>
-
-        <h2 data-i18n="lockedTitle">Cápsula Sellada</h2>
-        <p class="sheet-subtitle" data-i18n="lockedSubtitle">
-          Introduce el código secreto para abrir la carta.
-        </p>
-
-        <p id="date-lock-notice" class="date-lock-notice hidden"></p>
-
-        <form id="unlock-form" class="unlock-box">
-          <input id="code-input" type="text" maxlength="32" required />
-          <button type="submit" class="btn-gold-primary" data-i18n="btnUnlock">Validar código</button>
-          <button id="preview-bypass-btn" type="button" class="link-btn hidden" data-i18n="btnPreviewBypass">
-            Abrir en modo vista previa
-          </button>
-        </form>
-
-        <p id="demo-hint" class="demo-hint hidden"></p>
-        <p id="error-msg" class="error-text hidden" data-i18n="wrongCode">
-          Código incorrecto. Inténtalo de nuevo.
-        </p>
-      </div>
-
-      <!-- Paso B: Carta abierta (simple o doble giratoria) -->
-      <article id="letter-content" class="midnight-sheet letter-sheet auto-tilt-3d hidden">
-        <div class="flip-controls no-print hidden" id="flip-controls">
-          <button type="button" class="flip-tab active" id="tab-front" data-i18n="tabBalance">
-            1. Balance
-          </button>
-          <button type="button" class="flip-tab" id="tab-back" data-i18n="tabToast">
-            2. Brindis
-          </button>
-          <button type="button" class="btn-flip" id="flip-card-btn" data-i18n="btnFlip">
-            ↻ Girar carta
-          </button>
-        </div>
-
-        <div class="flip-scene" id="flip-scene">
-          <div class="flip-card" id="flip-card">
-            <!-- Cara 1: Simple o Balance -->
-            <div class="flip-face flip-front">
-              <div class="letter-meta-row">
-                <span id="view-year-badge" class="year-badge">2027</span>
-                <span id="view-word-badge" class="word-badge hidden"></span>
-              </div>
-              <p class="letter-salutation">
-                <span data-i18n="salutationPrefix">Para</span> <strong id="view-recipient"></strong>,
-              </p>
-              <div id="view-message" class="letter-lines"></div>
-              <p class="letter-closing">
-                <span data-i18n="closingText">Con cariño,</span><br />
-                <strong id="view-sender"></strong>
-              </p>
-            </div>
-
-            <!-- Cara 2: Brindis (solo en carta doble) -->
-            <div class="flip-face flip-back" id="flip-back-face">
-              <div class="letter-meta-row">
-                <span class="year-badge" data-i18n="tabToast">Brindis</span>
-              </div>
-              <p class="letter-salutation" data-i18n="toastHeading">Deseos para el nuevo año</p>
-              <div id="view-message-toast" class="letter-lines"></div>
-              <p class="letter-closing">
-                <span data-i18n="closingText">Con cariño,</span><br />
-                <strong id="view-sender-back"></strong>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Solo para impresión de PDF: ambas caras limpias, sin emojis ni SHA-256 -->
-        <div class="print-only print-letter-container" id="print-letter-container">
-          <div class="print-page">
-            <h2 class="print-title" id="print-title-front"></h2>
-            <p class="print-meta" id="print-word-line"></p>
-            <p class="print-salutation">
-              <span data-i18n="salutationPrefix">Para</span> <strong id="print-recipient"></strong>,
-            </p>
-            <div id="print-body-front" class="print-body"></div>
-            <p class="print-closing">
-              <span data-i18n="closingText">Con cariño,</span><br />
-              <strong id="print-sender"></strong>
-            </p>
-          </div>
-          <div class="print-page print-page-break hidden" id="print-page-back">
-            <h2 class="print-title" data-i18n="toastHeading">Deseos para el nuevo año</h2>
-            <div id="print-body-back" class="print-body"></div>
-            <p class="print-closing">
-              <span data-i18n="closingText">Con cariño,</span><br />
-              <strong id="print-sender-back"></strong>
-            </p>
-          </div>
-        </div>
-
-        <div class="save-letter-box no-print">
-          <p class="save-warning" data-i18n="saveWarning">
-            No olvides guardar esta cápsula en PDF si deseas conservarla.
-          </p>
-          <div class="save-actions">
-            <button id="preview-pdf-btn" type="button" class="btn-preview-pdf" data-i18n="btnPreviewPdf">
-              Vista previa PDF
-            </button>
-            <button id="print-pdf-btn" type="button" class="btn-print-pdf" data-i18n="btnPrintPdf">
-              Guardar en PDF / Imprimir
-            </button>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- MODAL: VISTA PREVIA PDF (CHAMPÁN CLARO, SIN EMOJIS NI SHA-256) -->
-    <div id="pdf-preview-modal" class="pdf-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
-      <div class="pdf-modal-card">
-        <div class="pdf-modal-head">
-          <h3 id="pdf-modal-title" data-i18n="pdfModalTitle">Vista previa editorial del PDF</h3>
-          <button id="close-preview-btn" type="button" class="history-btn" aria-label="Cerrar">✕</button>
-        </div>
-        <div class="pdf-sheet-preview">
-          <p class="preview-kicker" id="preview-year-line"></p>
-          <p class="preview-word hidden" id="preview-word-line"></p>
-          <p class="preview-to"><span data-i18n="salutationPrefix">Para</span> <strong id="preview-recipient"></strong>,</p>
-          <div id="preview-message" class="preview-body"></div>
-          <div id="preview-toast-section" class="preview-toast-section hidden">
-            <hr class="preview-divider" />
-            <h4 data-i18n="toastHeading">Deseos para el nuevo año</h4>
-            <div id="preview-message-toast" class="preview-body"></div>
-          </div>
-          <p class="preview-from">
-            <span data-i18n="closingText">Con cariño,</span><br />
-            <strong id="preview-sender"></strong>
-          </p>
-        </div>
-        <div class="pdf-modal-actions">
-          <button id="confirm-print-btn" type="button" class="btn-print-pdf" data-i18n="btnPrintPdf">
-            Guardar en PDF / Imprimir
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <footer class="creator-footer no-print">
-      <p class="creator-credit">
-        <span data-i18n="createdBy">Creado por</span> <strong>Vania DB</strong> · BTS SIO SLAM
-      </p>
-      <nav class="creator-links" aria-label="Enlaces de la creadora">
-        <a href="https://github.com/vania-db" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <span>·</span>
-        <a href="https://www.linkedin.com/in/vania-dominguez-ew7" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span>·</span>
-        <a href="https://vania-db.github.io/portfolio/index.html" target="_blank" rel="noopener noreferrer">Portfolio</a>
-      </nav>
-    </footer>
-  </main>
-
-  <script type="module" src="./app.js"></script>
+<dialog id="dlg" aria-label="PDF"><div id="pages"></div><button id="doprint" data-i18n="pdf"></button><button id="close" data-i18n="close"></button></dialog>
+<div id="printarea"></div><div id="toast" aria-hidden="true" hidden><img src="assets/3d/glasses-3d.png" alt=""></div>
+<footer><a href="privacy.html" data-i18n="privacy"></a></footer>
 </body>
 </html>
