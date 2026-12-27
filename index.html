@@ -51,7 +51,7 @@
 <div class="two"><label><span data-i18n="initials"></span><input id="initials" maxlength="3" aria-describedby="ih"><small id="ih" data-i18n="ihint"></small></label><label><span data-i18n="paper"></span><select id="style"><option value="cream" data-i18n="cream"></option><option value="champ" data-i18n="champ"></option><option value="frame" data-i18n="frame"></option></select></label></div>
 <div class="bar"><button type="button" id="try" data-i18n="try" class=""></button><button type="button" class="demo" data-i18n="demo"></button></div>
 <button type="submit" id="submit" class="gold" data-i18n="seal"></button>
-<div id="result" hidden><label><span data-i18n="note"></span><textarea id="note" rows="2"></textarea></label><button type="button" id="link" data-i18n="link" class=""></button> <small id="copied" class="line" role="status"></small><small id="longnote" class="line" role="status"></small> <button type="button" id="copycode" data-i18n="copycode" class=""></button><button type="button" id="share" data-i18n="share" class=""></button><button type="button" id="file" data-i18n="file" class=""></button> <button type="button" id="help" aria-expanded="false" aria-controls="helptext"><span aria-hidden="true">?</span><span class="sr" data-i18n="filewhat"></span></button><small id="helptext" class="line" data-i18n="filehelp" hidden></small> <button type="button" id="qrbtn" data-i18n="qr" class=""></button><canvas id="qr" hidden role="img" aria-label="QR"></canvas><div id="qractions" class="line" hidden><button type="button" id="qrshare" data-i18n="qrshare"></button><button type="button" id="qrsave" data-i18n="qrsave"></button><button type="button" id="qrcopy" data-i18n="qrcopy"></button><small id="qrmsg" role="status"></small></div></div>
+<div id="result" hidden><label><span data-i18n="note"></span><textarea id="note" rows="2"></textarea></label><button type="button" id="link" data-i18n="link" class=""></button><small id="copied" class="line" role="status"></small><small id="longnote" class="line" role="status"></small> <button type="button" id="copycode" data-i18n="copycode" class=""></button><button type="button" id="share" data-i18n="share" class=""></button><button type="button" id="file" data-i18n="file" class=""></button> <button type="button" id="help" aria-expanded="false" aria-controls="helptext"><span aria-hidden="true">?</span><span class="sr" data-i18n="filewhat"></span></button><small id="helptext" class="line" data-i18n="filehelp" hidden></small> <button type="button" id="qrbtn" data-i18n="qr" class=""></button><canvas id="qr" hidden role="img" aria-label="QR"></canvas><div id="qractions" class="line" hidden><button type="button" id="qrshare" data-i18n="qrshare"></button><button type="button" id="qrsave" data-i18n="qrsave"></button><button type="button" id="qrcopy" data-i18n="qrcopy"></button><small id="qrmsg" role="status"></small></div></div>
 <p class="status" role="status"></p></form>
 <section id="read" hidden>
 <button type="button" id="back" data-i18n="back"></button>
@@ -62,6 +62,21 @@
 
 <dialog id="dlg" aria-label="PDF"><div id="pages"></div><button id="doprint" data-i18n="pdf"></button><button id="close" data-i18n="close"></button></dialog>
 <div id="printarea"></div><div id="toast" aria-hidden="true" hidden><img src="assets/3d/glasses-3d.png" alt=""></div>
-<footer><a href="privacy.html" data-i18n="privacy"></a></footer>
+<footer class="creator-footer no-print">
+  <p class="creator-credit">
+    <span data-i18n="createdBy">Creado por</span> <strong>Vania DB</strong> ·
+    <span data-i18n="services">Servicios informáticos y desarrollo web.</span>
+  </p>
+  <nav class="creator-links" aria-label="Vania DB">
+    <a href="https://github.com/vania-db" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/vania-dominguez-ew7" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://vania-db.github.io/portfolio/index.html" target="_blank" rel="noopener noreferrer" data-i18n="page">Página</a>
+    <span aria-hidden="true">·</span>
+    <a href="privacy.html" data-i18n="privacy">Privacidad</a>
+  </nav>
+</footer>
+
 </body>
 </html>

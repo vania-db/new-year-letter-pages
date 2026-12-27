@@ -109,3 +109,9 @@ dialog{width:min(46rem,96vw);border:1px solid var(--gold);background:#f8ebc6}
   nav a{padding:.6rem}
   .paper{padding:2.2rem 1.4rem}
 }
+
+.creator-footer{flex-direction:column;gap:.2rem;margin-top:2rem;padding:1.2rem;text-align:center;background:#33240a;color:#fff8e6;border-top:3px solid #d4af6a}
+.creator-credit{margin:0}
+.creator-links{gap:.8rem}
+.creator-links a{color:#f8e3a0;font-weight:700;text-decoration:none;padding:.5rem}
+.creator-links a:hover,.creator-links a:focus-visible{text-decoration:underline;outline-color:#f8e3a0}
