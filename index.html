@@ -47,7 +47,8 @@
 <div class="emojis"><button type="button" class="emoji" aria-label="🎉">🎉</button><button type="button" class="emoji" aria-label="🥂">🥂</button><button type="button" class="emoji" aria-label="🍾">🍾</button><button type="button" class="emoji" aria-label="🎆">🎆</button><button type="button" class="emoji" aria-label="🎇">🎇</button><button type="button" class="emoji" aria-label="✨">✨</button><button type="button" class="emoji" aria-label="🎊">🎊</button><button type="button" class="emoji" aria-label="🎁">🎁</button><button type="button" class="emoji" aria-label="🎈">🎈</button><button type="button" class="emoji" aria-label="🕛">🕛</button><button type="button" class="emoji" aria-label="🍀">🍀</button><button type="button" class="emoji" aria-label="💛">💛</button></div>
 <label><span data-i18n="a"></span><textarea id="a" maxlength="2000" rows="6"></textarea></label>
 <div class="bar"><small id="na"></small><span><button type="button" id="undo" data-i18n="undo" class="flat"></button><button type="button" id="redo" data-i18n="redo" class="flat"></button><button type="button" id="erase" data-i18n="erase" class="flat"></button></span></div>
-<div id="bwrap"><label class="title" for="tplb" data-i18n="ideas"></label><select id="tplb"><option value="" data-i18n="choose" disabled selected hidden></option><option value="zero" data-i18n="zero"></option><option value="twelve" data-i18n="list12"></option><option value="six" data-i18n="toasts"></option><option value="more" data-i18n="more"></option></select><label><span data-i18n="b"></span><textarea id="b" maxlength="2000" rows="5"></textarea></label><small id="nb"><div><button type="button" id="undo2" data-i18n="undo"></button> <button type="button" id="redo2" data-i18n="redo"></button> <button type="button" id="clearb" data-i18n="clearb"></button></div></small></div>
+<div id="bwrap"><label class="title" for="tplb" data-i18n="ideas"></label><select id="tplb"><option value="" data-i18n="choose" disabled selected hidden></option><option value="zero" data-i18n="zero"></option><option value="twelve" data-i18n="list12"></option><option value="six" data-i18n="toasts"></option><option value="more" data-i18n="more"></option></select><label><span data-i18n="b"></span><textarea id="b" maxlength="2000" rows="5"></textarea></label><small id="nb"><div><button type="button" id="undo2" data-i18n="undo"></button><button type="button" id="redo2" data-i18n="redo"></button><button type="button" id="clearb" data-i18n="clearb"></button></div></small>
+<div><button type="button" id="undo2" data-i18n="undo"></button> <button type="button" id="redo2" data-i18n="redo"></button> <button type="button" id="clearb" data-i18n="clearb"></button></div></div>
 <div class="two"><label><span data-i18n="secret"></span><input id="secret" minlength="6" autocomplete="off" aria-describedby="hint"><small id="hint" data-i18n="hint"></small></label><label><span data-i18n="date"></span><input id="date" type="date"></label></div>
 <div class="two"><label><span data-i18n="initials"></span><input id="initials" maxlength="3" aria-describedby="ih"><small id="ih" data-i18n="ihint"></small></label><label><span data-i18n="paper"></span><select id="style"><option value="cream" data-i18n="cream"></option><option value="champ" data-i18n="champ"></option><option value="frame" data-i18n="frame"></option></select></label></div>
 <div class="bar"><button type="button" id="try" data-i18n="try" class=""></button><button type="button" class="demo" data-i18n="demo"></button></div>
@@ -70,6 +71,7 @@
   <img id="logobig" src="assets/3d/logo-new-year.png" alt="New Year Capsule">
   <button type="button" id="logoclose" data-i18n="close"></button>
 </dialog>
+<dialog id="faqdlg" aria-labelledby="faqtitle"><h2 id="faqtitle" data-i18n="faq"></h2><details><summary data-i18n="q1"></summary><p data-i18n="r1"></p></details><details><summary data-i18n="q2"></summary><p data-i18n="r2"></p></details><details><summary data-i18n="q3"></summary><p data-i18n="r3"></p></details><details><summary data-i18n="q4"></summary><p data-i18n="r4"></p></details><button type="button" id="faqclose" data-i18n="close"></button></dialog>
 <dialog id="dlg" aria-label="PDF"><div id="pages"></div><button id="doprint" data-i18n="pdf"></button><button id="close" data-i18n="close"></button></dialog>
 <div id="printarea"></div><div id="toast" aria-hidden="true" hidden><img src="assets/3d/glasses-3d.png" alt=""></div>
 <footer class="creator-footer no-print">
@@ -85,6 +87,8 @@
     <a href="https://vania-db.github.io/portfolio/index.html" target="_blank" rel="noopener noreferrer" data-i18n="page">Página</a>
     <span aria-hidden="true">·</span>
     <button type="button" class="how" data-i18n="how"></button>
+    <span aria-hidden="true">·</span>
+    <button type="button" id="faqbtn" data-i18n="faq"></button>
     <span aria-hidden="true">·</span>
     <a href="privacy.html" data-i18n="privacy">Privacidad</a>
   </nav>

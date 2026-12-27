@@ -368,3 +368,43 @@ toast = () => {
 };
 
 
+const spin = $('flip').onclick;
+$('flip').onclick = () => {
+  spin();
+  if (document.documentElement.classList.contains('calm')) return;
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement('span');
+    c.className = 'confeti';
+    c.setAttribute('aria-hidden', 'true');
+    c.style.left = `${Math.random() * 100}vw`;
+    c.style.background = ['#d4a640', '#f8e3a0', '#fffaf0', '#8a6417'][i % 4];
+    c.style.animationDelay = `${Math.random() * .6}s`;
+    document.body.append(c);
+    setTimeout(() => c.remove(), 2600);
+  }
+};
+
+$('write').addEventListener('submit', () => { audio ??= new AudioContext(); audio.resume(); });
+function applause() {
+  const rate = audio.sampleRate;
+  const buffer = audio.createBuffer(1, rate * 3, rate);
+  const data = buffer.getChannelData(0);
+  for (let n = 0; n < 420; n++) {
+    const start = Math.floor(Math.random() * rate * 2.8);
+    const volume = .1 + Math.random() * .25;
+    for (let i = 0; i < rate * .03; i++) data[start + i] += (Math.random() * 2 - 1) * volume * Math.exp(-i / (rate * .006));
+  }
+  const source = audio.createBufferSource(), filter = audio.createBiquadFilter();
+  source.buffer = buffer;
+  filter.type = 'bandpass';
+  filter.frequency.value = 1500;
+  filter.Q.value = .6;
+  source.connect(filter).connect(audio.destination);
+  source.start();
+}
+const showToast = toast;
+toast = () => { applause(); showToast(); };
+
+$('faqbtn').onclick = () => $('faqdlg').showModal();
+$('faqclose').onclick = () => $('faqdlg').close();
+
