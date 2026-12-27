@@ -332,4 +332,39 @@ $('logo').onclick = () => {
 $('logoclose').onclick = () => $('logodlg').close();
 $('logodlg').onclick = e => { if (e.target === $('logodlg')) $('logodlg').close(); };
 
+toast = () => {
+  if (document.documentElement.classList.contains('calm')) return;
+  const box = $('toast');
+  box.querySelectorAll('span, i').forEach(e => e.remove());
+  box.hidden = false;
+  for (let i = 0; i < 24; i++) {
+    const bubble = document.createElement('span');
+    bubble.style.left = `${25 + Math.random() * 50}%`;
+    bubble.style.animationDelay = `${Math.random() * .6}s`;
+    box.append(bubble);
+  }
+  [[20, 25], [80, 22], [18, 70], [82, 72], [50, 14]].forEach(([x, y], b) => {
+    for (let i = 0; i < 28; i++) {
+      const spark = document.createElement('i');
+      const angle = i / 28 * Math.PI * 2, r = 60 + (i % 3) * 35;
+      spark.style.left = `${x}%`;
+      spark.style.top = `${y}%`;
+      spark.style.animationDelay = `${b * .18}s`;
+      spark.style.setProperty('--x', `${Math.cos(angle) * r}px`);
+      spark.style.setProperty('--y', `${Math.sin(angle) * r}px`);
+      box.append(spark);
+    }
+  });
+  if (timer) [1568, 2093].forEach(f => {
+    const o = audio.createOscillator(), v = audio.createGain(), at = audio.currentTime + .6;
+    o.frequency.value = f;
+    v.gain.setValueAtTime(.08, at);
+    v.gain.exponentialRampToValueAtTime(.001, at + .8);
+    o.connect(v).connect(audio.destination);
+    o.start(at);
+    o.stop(at + .8);
+  });
+  setTimeout(() => { box.hidden = true; }, 2200);
+};
+
 
