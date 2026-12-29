@@ -62,3 +62,9 @@ Object.assign(texts.en, { ics:'Apple Calendar / Outlook' });
 Object.assign(texts.es, { msg:'Gracias por estar presente en mi año ★ , ten un pequeño detalle:', allmsg:'Mensaje, enlace y código copiados correctamente.' });
 Object.assign(texts.fr, { msg:'Merci d’avoir été présent dans mon année ☆ , voici une petite attention :', allmsg:'Message, lien et code copiés avec succès.' });
 Object.assign(texts.en, { msg:'Thank you for being part of my year ★☆, here is a little something for you:', allmsg:'Message, link and code copied successfully.' });
+
+// CTA discreto del footer (coherencia multilingüe ES / FR / EN)
+Object.assign(texts.es, { contactCta: 'Contacto y portfolio' });
+Object.assign(texts.fr, { contactCta: 'Contact et portfolio' });
+Object.assign(texts.en, { contactCta: 'Contact & portfolio' });
+

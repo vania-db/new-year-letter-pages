@@ -169,3 +169,8 @@ html:lang(en) #rfrom:not(:empty)::before{content:"With love,\A"}
 .creator-links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#f8e3a0}
 .creator-links a:hover{transform:scale(1.15)}
 .logo-icon,.icon-web{width:26px;height:26px}
+
+.creator-cta{margin:.35rem 0}
+.footer-cta{display:inline-flex;align-items:center;padding:.35rem .95rem;border:1px solid #d4af6a;border-radius:999px;background:#fffaf0;color:#33240a;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.footer-cta:hover{transform:translateY(-1px);box-shadow:0 4px 12px #0003}
+.footer-cta:focus-visible{outline:3px solid #f8e3a0;outline-offset:2px}
