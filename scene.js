@@ -1,25 +1,43 @@
 import * as THREE from './three.module.js';
+
 try {
   const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('sky'), alpha: true });
   const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, 1, 1, 0, -10, 10);
   const names = ['balloons', 'glasses', 'gifts', 'champagne', 'bow', 'clock', 'hats', 'candles', 'streamers'];
-  const sprites = names.map((name, i) => {
+  const sprites = names.map(name => {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true }));
     s.visible = false;
-    new THREE.TextureLoader().load(`assets/3d/${name}-3d.png`, tex => { tex.colorSpace = THREE.SRGBColorSpace; s.material.map = tex; s.material.needsUpdate = true; s.userData.ok = true; });
-    scene.add(s); return s;
+    new THREE.TextureLoader().load(`assets/3d/${name}-3d.png`, tex => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      s.material.map = tex;
+      s.material.needsUpdate = true;
+      s.userData.ok = true;
+    });
+    scene.add(s);
+    return s;
   });
+
   const N = 4 * 60, pos = new Float32Array(N * 3), confetti = new Float32Array(80 * 3);
   const points = (array, size, color) => {
     const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(array, 3));
     const p = new THREE.Points(geo, new THREE.PointsMaterial({ color, size, transparent: true }));
-    scene.add(p); return p;
+    scene.add(p);
+    return p;
   };
   const fire = points(pos, 4, 0x8a6417), rain = points(confetti, 6, 0xb98d35);
+
   let w, h;
-  const resize = () => { w = innerWidth; h = innerHeight; renderer.setSize(w, h, false); cam.right = w; cam.top = h; cam.updateProjectionMatrix(); };
-  addEventListener('resize', resize); resize();
+  const resize = () => {
+    w = innerWidth; h = innerHeight;
+    renderer.setSize(w, h, false);
+    cam.right = w; cam.top = h; cam.updateProjectionMatrix();
+  };
+  addEventListener('resize', resize);
+  resize();
+
   renderer.setAnimationLoop(ms => {
+    // Si la pestaña está oculta, evitamos trabajo innecesario de GPU
+    if (document.hidden) return;
     const calm = document.documentElement.classList.contains('calm'), t = calm ? 0 : ms;
     sprites.forEach((s, i) => {
       s.visible = !!s.userData.ok && w > 900;

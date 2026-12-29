@@ -58,6 +58,7 @@ Object.assign(texts.es, { ics:'Calendario de Apple / Outlook' });
 Object.assign(texts.fr, { ics:'Calendrier Apple / Outlook' });
 Object.assign(texts.en, { ics:'Apple Calendar / Outlook' });
 
-Object.assign(texts.es, { msg:'Gracias por estar presente en mi añoo ★ , ten un pequeño detalle:', allmsg:'Mensaje, enlace y código copiados correctamente.' });
+// Typo corregido: "añoo" -> "año"
+Object.assign(texts.es, { msg:'Gracias por estar presente en mi año ★ , ten un pequeño detalle:', allmsg:'Mensaje, enlace y código copiados correctamente.' });
 Object.assign(texts.fr, { msg:'Merci d’avoir été présent dans mon année ☆ , voici une petite attention :', allmsg:'Message, lien et code copiés avec succès.' });
 Object.assign(texts.en, { msg:'Thank you for being part of my year ★☆, here is a little something for you:', allmsg:'Message, link and code copied successfully.' });

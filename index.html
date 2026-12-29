@@ -1,95 +1,209 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="no-referrer">
-<title>New Year Capsule</title>
-<link rel="icon" href="assets/3d/logo-new-year.png">
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css">
-<script defer src="qrcode.js"></script>
-<script type="module" src="scene.js"></script>
-<script type="module" src="app.js"></script>
-<script type="module" src="letter.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- CSP restrictiva: base de seguridad para app estática (higiene BTS SIO) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>New Year Capsule</title>
+  <link rel="icon" href="assets/3d/logo-new-year.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <!-- qrcode en defer para no bloquear el parseo inicial -->
+  <script defer src="qrcode.js"></script>
+  <script type="module" src="scene.js"></script>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="letter.js"></script>
 </head>
 <body>
-<button type="button" class="skip" data-i18n="skip"></button>  
-<canvas id="sky" aria-hidden="true"></canvas>
-<header>
-<button type="button" class="brand" id="logo" aria-haspopup="dialog"><img src="assets/3d/logo-new-year.png" alt="" width="48" height="48"> New Year Capsule</button>
-  <button type="button" id="burger" aria-expanded="false" data-i18n="menu"></button>
-  <div>
-    <button data-lang="es">ES</button><button data-lang="fr">FR</button><button data-lang="en">EN</button>
-    <button id="calm" data-i18n="calm" aria-pressed="false"></button>
-  </div>
-<nav><a href="#" data-i18n="home"></a><a href="#write" data-i18n="write"></a><a href="#code" data-i18n="code"></a><button id="music" data-i18n="music" aria-pressed="false"></button></nav>
-</header>
-<main id="homeview">
-  <div class="years" id="old" role="img"></div>
-  <section>
-    <h1 data-i18n="title"></h1>
-    <p data-i18n="intro"></p>
-    <button type="button" class="demo gold" data-i18n="demo"></button>
-    <a class="gold cta" href="#write" data-i18n="start"></a>
-    <button type="button" class="how cta" data-i18n="how"></button>
-    <div class="clock" role="timer">
-      <span id="caption"></span><strong id="left"></strong><span id="passed"></span>
+  <button type="button" class="skip" data-i18n="skip"></button>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header>
+    <button type="button" class="brand" id="logo" aria-haspopup="dialog">
+      <img src="assets/3d/logo-new-year.png" alt="" width="48" height="48"> New Year Capsule
+    </button>
+    <button type="button" id="burger" aria-expanded="false" data-i18n="menu"></button>
+    <div>
+      <button data-lang="es">ES</button>
+      <button data-lang="fr">FR</button>
+      <button data-lang="en">EN</button>
+      <button id="calm" data-i18n="calm" aria-pressed="false"></button>
+    </div>
+    <nav>
+      <a href="#" data-i18n="home"></a>
+      <a href="#write" data-i18n="write"></a>
+      <a href="#code" data-i18n="code"></a>
+      <button id="music" data-i18n="music" aria-pressed="false"></button>
+    </nav>
+  </header>
+
+  <main id="homeview">
+    <div class="years" id="old" role="img"></div>
+    <section>
+      <h1 data-i18n="title"></h1>
+      <p data-i18n="intro"></p>
+      <button type="button" class="demo gold" data-i18n="demo"></button>
+      <a class="gold cta" href="#write" data-i18n="start"></a>
+      <button type="button" class="how cta" data-i18n="how"></button>
+      <div class="clock" role="timer">
+        <span id="caption"></span><strong id="left"></strong><span id="passed"></span>
+      </div>
+    </section>
+    <div class="years" id="new" role="img"></div>
+  </main>
+
+  <form id="write" class="paper festive" hidden>
+    <div class="types">
+      <button type="button" id="ts" data-i18n="simple"></button>
+      <button type="button" id="td" data-i18n="double"></button>
+      <input type="checkbox" id="double" hidden>
+    </div>
+    <label><span data-i18n="to"></span><input id="to" maxlength="60"></label>
+    <label><span data-i18n="from"></span><input id="from" maxlength="60"></label>
+    <div>
+      <label class="title" for="tpl" data-i18n="ideas"></label>
+      <select id="tpl">
+        <option value="" data-i18n="choose" disabled selected hidden></option>
+        <option value="zero" data-i18n="zero"></option>
+        <option value="wish" data-i18n="inspire"></option>
+        <option value="thanks" data-i18n="tthanks"></option>
+        <option value="goals" data-i18n="tgoals"></option>
+      </select>
+    </div>
+    <div class="emojis">
+      <button type="button" class="emoji" aria-label="🎉">🎉</button>
+      <button type="button" class="emoji" aria-label="🥂">🥂</button>
+      <button type="button" class="emoji" aria-label="🍾">🍾</button>
+      <button type="button" class="emoji" aria-label="🎆">🎆</button>
+      <button type="button" class="emoji" aria-label="🎇">🎇</button>
+      <button type="button" class="emoji" aria-label="✨">✨</button>
+      <button type="button" class="emoji" aria-label="🎊">🎊</button>
+      <button type="button" class="emoji" aria-label="🎁">🎁</button>
+      <button type="button" class="emoji" aria-label="🎈">🎈</button>
+      <button type="button" class="emoji" aria-label="🕛">🕛</button>
+      <button type="button" class="emoji" aria-label="🍀">🍀</button>
+      <button type="button" class="emoji" aria-label="💛">💛</button>
+    </div>
+    <label><span data-i18n="a"></span><textarea id="a" maxlength="2000" rows="6"></textarea></label>
+    <div class="bar">
+      <small id="na"></small>
+      <span>
+        <button type="button" id="undo" data-i18n="undo" class="flat"></button>
+        <button type="button" id="redo" data-i18n="redo" class="flat"></button>
+        <button type="button" id="erase" data-i18n="erase" class="flat"></button>
+      </span>
+    </div>
+
+    <!-- Corregido: sin <div> dentro de <small> y sin IDs duplicados -->
+    <div id="bwrap">
+      <label class="title" for="tplb" data-i18n="ideas"></label>
+      <select id="tplb">
+        <option value="" data-i18n="choose" disabled selected hidden></option>
+        <option value="zero" data-i18n="zero"></option>
+        <option value="twelve" data-i18n="list12"></option>
+        <option value="six" data-i18n="toasts"></option>
+        <option value="more" data-i18n="more"></option>
+      </select>
+      <label><span data-i18n="b"></span><textarea id="b" maxlength="2000" rows="5"></textarea></label>
+      <div class="bar">
+        <small id="nb"></small>
+        <span>
+          <button type="button" id="undo2" data-i18n="undo" class="flat"></button>
+          <button type="button" id="redo2" data-i18n="redo" class="flat"></button>
+          <button type="button" id="clearb" data-i18n="clearb" class="flat"></button>
+        </span>
+      </div>
+    </div>
+
+    <div class="two">
+      <label><span data-i18n="secret"></span><input id="secret" minlength="6" autocomplete="off" aria-describedby="hint"><small id="hint" data-i18n="hint"></small></label>
+      <label><span data-i18n="date"></span><input id="date" type="date"></label>
+    </div>
+    <div class="two">
+      <label><span data-i18n="initials"></span><input id="initials" maxlength="3" aria-describedby="ih"><small id="ih" data-i18n="ihint"></small></label>
+      <label><span data-i18n="paper"></span><select id="style"><option value="cream" data-i18n="cream"></option><option value="champ" data-i18n="champ"></option><option value="frame" data-i18n="frame"></option></select></label>
+    </div>
+    <div class="bar"><button type="button" id="try" data-i18n="try"></button><button type="button" class="demo" data-i18n="demo"></button></div>
+    <button type="submit" id="submit" class="gold" data-i18n="seal"></button>
+
+    <div id="result" hidden>
+      <label><span data-i18n="note"></span><textarea id="note" rows="2"></textarea></label>
+      <button type="button" id="link" data-i18n="link"></button>
+      <small id="copied" class="line" role="status"></small>
+      <small id="longnote" class="line" role="status"></small>
+      <button type="button" id="copycode" data-i18n="copycode"></button>
+      <button type="button" id="share" data-i18n="share"></button>
+      <button type="button" id="file" data-i18n="file"></button>
+      <button type="button" id="qrbtn" data-i18n="qr"></button>
+      <canvas id="qr" hidden role="img" aria-label="QR"></canvas>
+      <div id="qractions" class="line" hidden>
+        <button type="button" id="qrshare" data-i18n="qrshare"></button>
+        <button type="button" id="qrsave" data-i18n="qrsave"></button>
+        <button type="button" id="qrcopy" data-i18n="qrcopy"></button>
+        <small id="qrmsg" role="status"></small>
+      </div>
+    </div>
+    <p class="status" role="status"></p>
+  </form>
+
+  <section id="read" hidden>
+    <button type="button" id="back" data-i18n="back"></button>
+    <form id="envelope" class="paper">
+      <div class="env" aria-hidden="true"><div class="card">✨</div><div class="front"></div><div class="flap"></div><div id="wax"></div></div>
+      <p id="demohint" data-i18n="demohint" hidden></p>
+      <label><span data-i18n="secret"></span><input id="key" type="password" autocomplete="off"></label>
+      <label class="filebox">
+        <span data-i18n="load"></span>
+        <input id="load" type="file" accept=".capsule">
+        <span class="filebtn" data-i18n="pick"></span>
+        <small id="filename"></small>
+        <small data-i18n="loadhelp"></small>
+      </label>
+      <button type="submit" id="unlock" data-i18n="unlock"></button>
+      <p class="status" role="status"></p>
+    </form>
+    <div id="early" class="paper" hidden>
+      <p id="when"></p>
+      <button type="button" id="anyway" data-i18n="anyway"></button>
+      <button type="button" id="ics" data-i18n="ics"></button>
+      <button type="button" id="gcal">Google Calendar</button>
+    </div>
+    <div id="letter" hidden>
+      <article id="sheet" class="paper"><p id="rto"></p><p id="ra"></p><p id="rb"></p><p id="rfrom"></p></article>
+      <div class="actions">
+        <button type="button" id="flip" data-i18n="flip"></button>
+        <button type="button" id="reply" data-i18n="reply"></button>
+        <button type="button" id="pdf" data-i18n="pdf"></button>
+      </div>
     </div>
   </section>
-  <div class="years" id="new" role="img"></div>
-</main>
-<form id="write" class="paper festive" hidden>
-<div class="types"><button type="button" id="ts" data-i18n="simple"></button><button type="button" id="td" data-i18n="double"></button><input type="checkbox" id="double" hidden></div>
-<label><span data-i18n="to"></span><input id="to" maxlength="60"></label><label><span data-i18n="from"></span><input id="from" maxlength="60"></label>
-<div><label class="title" for="tpl" data-i18n="ideas"></label><select id="tpl"><option value="" data-i18n="choose" disabled selected hidden></option><option value="zero" data-i18n="zero"></option><option value="wish" data-i18n="inspire"></option><option value="thanks" data-i18n="tthanks"></option><option value="goals" data-i18n="tgoals"></option></select></div>
-<div class="emojis"><button type="button" class="emoji" aria-label="🎉">🎉</button><button type="button" class="emoji" aria-label="🥂">🥂</button><button type="button" class="emoji" aria-label="🍾">🍾</button><button type="button" class="emoji" aria-label="🎆">🎆</button><button type="button" class="emoji" aria-label="🎇">🎇</button><button type="button" class="emoji" aria-label="✨">✨</button><button type="button" class="emoji" aria-label="🎊">🎊</button><button type="button" class="emoji" aria-label="🎁">🎁</button><button type="button" class="emoji" aria-label="🎈">🎈</button><button type="button" class="emoji" aria-label="🕛">🕛</button><button type="button" class="emoji" aria-label="🍀">🍀</button><button type="button" class="emoji" aria-label="💛">💛</button></div>
-<label><span data-i18n="a"></span><textarea id="a" maxlength="2000" rows="6"></textarea></label>
-<div class="bar"><small id="na"></small><span><button type="button" id="undo" data-i18n="undo" class="flat"></button><button type="button" id="redo" data-i18n="redo" class="flat"></button><button type="button" id="erase" data-i18n="erase" class="flat"></button></span></div>
-<div id="bwrap"><label class="title" for="tplb" data-i18n="ideas"></label><select id="tplb"><option value="" data-i18n="choose" disabled selected hidden></option><option value="zero" data-i18n="zero"></option><option value="twelve" data-i18n="list12"></option><option value="six" data-i18n="toasts"></option><option value="more" data-i18n="more"></option></select><label><span data-i18n="b"></span><textarea id="b" maxlength="2000" rows="5"></textarea></label><small id="nb"><div><button type="button" id="undo2" data-i18n="undo"></button><button type="button" id="redo2" data-i18n="redo"></button><button type="button" id="clearb" data-i18n="clearb"></button></div></small>
-<div><button type="button" id="undo2" data-i18n="undo"></button> <button type="button" id="redo2" data-i18n="redo"></button> <button type="button" id="clearb" data-i18n="clearb"></button></div></div>
-<div class="two"><label><span data-i18n="secret"></span><input id="secret" minlength="6" autocomplete="off" aria-describedby="hint"><small id="hint" data-i18n="hint"></small></label><label><span data-i18n="date"></span><input id="date" type="date"></label></div>
-<div class="two"><label><span data-i18n="initials"></span><input id="initials" maxlength="3" aria-describedby="ih"><small id="ih" data-i18n="ihint"></small></label><label><span data-i18n="paper"></span><select id="style"><option value="cream" data-i18n="cream"></option><option value="champ" data-i18n="champ"></option><option value="frame" data-i18n="frame"></option></select></label></div>
-<div class="bar"><button type="button" id="try" data-i18n="try" class=""></button><button type="button" class="demo" data-i18n="demo"></button></div>
-<button type="submit" id="submit" class="gold" data-i18n="seal"></button>
-<div id="result" hidden><label><span data-i18n="note"></span><textarea id="note" rows="2"></textarea></label><button type="button" id="link" data-i18n="link" class=""></button><small id="copied" class="line" role="status"></small><small id="longnote" class="line" role="status"></small> <button type="button" id="copycode" data-i18n="copycode" class=""></button><button type="button" id="share" data-i18n="share" class=""></button><button type="button" id="file" data-i18n="file" class=""></button><button type="button" id="qrbtn" data-i18n="qr" class=""></button><canvas id="qr" hidden role="img" aria-label="QR"></canvas><div id="qractions" class="line" hidden><button type="button" id="qrshare" data-i18n="qrshare"></button><button type="button" id="qrsave" data-i18n="qrsave"></button><button type="button" id="qrcopy" data-i18n="qrcopy"></button><small id="qrmsg" role="status"></small></div></div>
-<p class="status" role="status"></p></form>
-<section id="read" hidden>
-<button type="button" id="back" data-i18n="back"></button>
-<form id="envelope" class="paper"><div class="env" aria-hidden="true"><div class="card">✨</div><div class="front"></div><div class="flap"></div><div id="wax"></div></div><p id="demohint" data-i18n="demohint" hidden></p><label><span data-i18n="secret"></span><input id="key" type="password" autocomplete="off"></label><label class="filebox"><span data-i18n="load"></span><input id="load" type="file" accept=".capsule"><span class="filebtn" data-i18n="pick"></span><small id="filename"></small><small data-i18n="loadhelp"></small></label>  
 
-  <button type="submit" id="unlock" data-i18n="unlock"></button><p class="status" role="status"></p></form>
-<div id="early" class="paper" hidden><p id="when"></p><button type="button" id="anyway" data-i18n="anyway"></button><button type="button" id="ics" data-i18n="ics"></button><button type="button" id="gcal">Google Calendar</button></div>
-<div id="letter" hidden><article id="sheet" class="paper"><p id="rto"></p><p id="ra"></p><p id="rb"></p><p id="rfrom"></p></article>
-<div class="actions"><button type="button" id="flip" data-i18n="flip"></button><button type="button" id="reply" data-i18n="reply"></button><button type="button" id="pdf" data-i18n="pdf"></button></div></div></section>
+  <dialog id="filedlg" aria-labelledby="filetitle"><h2 id="filetitle" data-i18n="filewhat"></h2><p data-i18n="filehelp"></p><button type="button" id="fileok" data-i18n="ok"></button><button type="button" id="filecancel" data-i18n="close"></button></dialog>
+  <dialog id="howdlg" aria-labelledby="howtitle"><h2 id="howtitle" data-i18n="how"></h2><ol><li data-i18n="s1"></li><li data-i18n="s2"></li><li data-i18n="s3"></li><li data-i18n="s4"></li><li data-i18n="s5"></li><li data-i18n="s6"></li></ol><button type="button" id="howclose" data-i18n="close"></button></dialog>
+  <dialog id="sentdlg" aria-labelledby="senttitle"><h2 id="senttitle" data-i18n="created"></h2><p data-i18n="sendinfo"></p><p data-i18n="replyinfo"></p><button type="button" id="sendboth" data-i18n="sendboth"></button><button type="button" id="sentok" data-i18n="got"></button><p id="sentmsg" role="status"></p></dialog>
+  <dialog id="logodlg" aria-label="New Year Capsule"><img id="logobig" src="assets/3d/logo-new-year.png" alt="New Year Capsule"><button type="button" id="logoclose" data-i18n="close"></button></dialog>
+  <dialog id="faqdlg" aria-labelledby="faqtitle"><h2 id="faqtitle" data-i18n="faq"></h2><details><summary data-i18n="q1"></summary><p data-i18n="r1"></p></details><details><summary data-i18n="q2"></summary><p data-i18n="r2"></p></details><details><summary data-i18n="q3"></summary><p data-i18n="r3"></p></details><details><summary data-i18n="q4"></summary><p data-i18n="r4"></p></details><button type="button" id="faqclose" data-i18n="close"></button></dialog>
+  <dialog id="dlg" aria-label="PDF"><div id="pages"></div><button id="doprint" data-i18n="pdf"></button><button id="close" data-i18n="close"></button></dialog>
+  <div id="printarea"></div>
+  <div id="toast" aria-hidden="true" hidden><img src="assets/3d/glasses-3d.png" alt=""></div>
 
-<dialog id="filedlg" aria-labelledby="filetitle"><h2 id="filetitle" data-i18n="filewhat"></h2><p data-i18n="filehelp"></p><button type="button" id="fileok" data-i18n="ok"></button> <button type="button" id="filecancel" data-i18n="close"></button></dialog>
-<dialog id="howdlg" aria-labelledby="howtitle"><h2 id="howtitle" data-i18n="how"></h2><ol><li data-i18n="s1"></li><li data-i18n="s2"></li><li data-i18n="s3"></li><li data-i18n="s4"></li><li data-i18n="s5"></li><li data-i18n="s6"></li></ol><button type="button" id="howclose" data-i18n="close"></button></dialog>
-<dialog id="sentdlg" aria-labelledby="senttitle"><h2 id="senttitle" data-i18n="created"></h2><p data-i18n="sendinfo"></p><p data-i18n="replyinfo"></p><button type="button" id="sendboth" data-i18n="sendboth"></button> <button type="button" id="sentok" data-i18n="got"></button><p id="sentmsg" role="status"></p></dialog>
-<dialog id="logodlg" aria-label="New Year Capsule">
-  <img id="logobig" src="assets/3d/logo-new-year.png" alt="New Year Capsule">
-  <button type="button" id="logoclose" data-i18n="close"></button>
-</dialog>
-<dialog id="faqdlg" aria-labelledby="faqtitle"><h2 id="faqtitle" data-i18n="faq"></h2><details><summary data-i18n="q1"></summary><p data-i18n="r1"></p></details><details><summary data-i18n="q2"></summary><p data-i18n="r2"></p></details><details><summary data-i18n="q3"></summary><p data-i18n="r3"></p></details><details><summary data-i18n="q4"></summary><p data-i18n="r4"></p></details><button type="button" id="faqclose" data-i18n="close"></button></dialog>
-<dialog id="dlg" aria-label="PDF"><div id="pages"></div><button id="doprint" data-i18n="pdf"></button><button id="close" data-i18n="close"></button></dialog>
-<div id="printarea"></div><div id="toast" aria-hidden="true" hidden><img src="assets/3d/glasses-3d.png" alt=""></div>
-<footer class="creator-footer no-print">
-  <p class="creator-credit">
-    <span data-i18n="createdBy">Creado por</span> <strong>Vania DB</strong> ·
-    <span data-i18n="services">Servicios informáticos y desarrollo web.</span>
-  </p>
-<nav class="creator-links" aria-label="Vania DB">
-  <a href="https://github.com/vania-db" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg></a>
-  <a href="https://www.linkedin.com/in/vania-dominguez-ew7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></a>
-  <a href="https://vania-db.github.io/portfolio/index.html" target="_blank" rel="noopener noreferrer" title="Portfolio"><svg class="icon-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="sr" data-i18n="page">Página</span></a>
-  <button type="button" class="how" data-i18n="how"></button>
-  <span aria-hidden="true">·</span>
-  <button type="button" id="faqbtn" data-i18n="faq"></button>
-  <span aria-hidden="true">·</span>
-  <a href="privacy.html" data-i18n="privacy">Privacidad</a>
-</nav>
-</footer>
-
+  <footer class="creator-footer no-print">
+    <p class="creator-credit">
+      <span data-i18n="createdBy">Creado por</span> <strong>Vania DB</strong> ·
+      <span data-i18n="services">Servicios informáticos y desarrollo web.</span>
+    </p>
+    <nav class="creator-links" aria-label="Vania DB">
+      <a href="https://github.com/vania-db" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg></a>
+      <a href="https://www.linkedin.com/in/vania-dominguez-ew7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></a>
+      <a href="https://vania-db.github.io/portfolio/index.html" target="_blank" rel="noopener noreferrer" title="Portfolio"><svg class="icon-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="sr" data-i18n="page">Página</span></a>
+      <button type="button" class="how" data-i18n="how"></button>
+      <span aria-hidden="true">·</span>
+      <button type="button" id="faqbtn" data-i18n="faq"></button>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html" data-i18n="privacy">Privacidad</a>
+    </nav>
+  </footer>
 </body>
 </html>
