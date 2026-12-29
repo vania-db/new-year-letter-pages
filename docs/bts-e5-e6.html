@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Checklist BTS SIO SLAM — E5 / E6</title>
+  <style>
+    /* Estilo sobrio de ficha técnica para defensa oral */
+    body{margin:0;padding:2rem;background:#f7f4ec;color:#261c0b;font:16px/1.6 system-ui,-apple-system,sans-serif}
+    main{max-width:820px;margin:0 auto;background:#fffdf8;border:1px solid #d4af6a;border-radius:14px;padding:2rem}
+    h1{margin:0 0 .4rem;font-size:1.7rem;color:#5c3f08}
+    .lead{margin:0 0 1.5rem;color:#594624;font-weight:600}
+    section{margin-top:1.4rem;padding-top:1rem;border-top:1px solid #ead9b3}
+    h2{margin:0 0 .5rem;font-size:1.15rem;color:#5c3f08}
+    ul{margin:.4rem 0 0;padding-left:1.25rem}
+    li{margin:.35rem 0}
+    .tag{display:inline-block;font-size:.8rem;padding:.15rem .55rem;border-radius:999px;background:#f5e3b5;color:#33240a;margin-left:.4rem}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>New Year Capsule — Preparación E5 / E6</h1>
+    <p class="lead">Si este proyecto fuera para E5 - E6, los puntos a retomar son:</p>
+
+    <section>
+      <h2>1. Arquitectura y legibilidad del código <span class="tag">E5 · Mantenibilidad</span></h2>
+      <ul>
+        <li>Eliminar las sobrescrituras sucesivas en <code>letter.js</code> (<code>toast</code>, <code>flip</code>, <code>onsubmit</code>) para tener un flujo trazable.</li>
+        <li>Corregir el HTML inválido en <code>index.html</code> (sacar el <code>&lt;div&gt;</code> de <code>&lt;small&gt;</code> y evitar IDs duplicados).</li>
+        <li>Unificar listeners duplicados en <code>app.js</code> y documentar el orden de módulos en una ficha técnica.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Seguridad, privacidad y coherencia <span class="tag">E5/E6 · Riesgos</span></h2>
+      <ul>
+        <li>Mantener la separación de canales: que el enlace no arrastre el código secreto por defecto.</li>
+        <li>Alinear CSP y <code>referrer</code> en todas las páginas HTML y mover estilos en línea del pliego a CSS.</li>
+        <li>Documentar límites reales del cifrado en cliente (entropía del código, borrador local y logs de IP).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Resiliencia, PWA y pruebas <span class="tag">E6 · Calidad</span></h2>
+      <ul>
+        <li>Verificar purga de cachés antiguas en <code>sw.js</code> y comprobar rutas con query/hash.</li>
+        <li>Revisar cálculos de fecha (DST/zonas horarias) en <code>countdown.js</code> y pausa/limpieza en <code>scene.js</code>.</li>
+        <li>Adjuntar evidencia de pruebas: servidor local, consola limpia, teclado/<code>calm</code>, QR largo e impresión A4.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
