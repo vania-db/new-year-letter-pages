@@ -352,3 +352,8 @@ $('logoclose').onclick = () => $('logodlg').close();
 $('logodlg').onclick = e => { if (e.target === $('logodlg')) $('logodlg').close(); };
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+$('own').onclick = () => {
+  if (!($('a').value || $('b').value) || confirm(t('replace'))) $('erase').click();
+  location.hash = 'write';
+};
