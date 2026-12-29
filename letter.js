@@ -431,3 +431,15 @@ $('gcal').onclick = () => {
   const params = new URLSearchParams({ action: 'TEMPLATE', text: 'New Year Capsule', dates: `${start}/${end}` });
   window.open(`https://calendar.google.com/calendar/render?${params}`, '_blank', 'noopener');
 };
+
+const codeText = () => `${t('codelabel')}: ${$('secret').value}`;
+const fullText = () => [$('note').value, url(), codeText()].filter(Boolean).join('\n\n');
+
+$('copycode').onclick = () => tell(codeText(), 'codemsg');
+$('link').onclick = () => tell(fullText(), 'allmsg');
+$('sendboth').onclick = async () => {
+  try {
+    if (navigator.share) await navigator.share({ text: fullText() });
+    else { await navigator.clipboard.writeText(fullText()); $('sentmsg').textContent = t('allcopied'); }
+  } catch {}
+};

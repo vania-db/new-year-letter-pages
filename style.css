@@ -167,8 +167,5 @@ html:lang(fr) #rfrom:not(:empty)::before{content:"Avec toute mon affection,\A"}
 html:lang(en) #rfrom:not(:empty)::before{content:"With love,\A"}
 
 .creator-links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#f8e3a0}
-.icon,.icon-web{width:26px;height:26px}
-.icon{display:block;background:#f8e3a0;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
-.github{--logo:url(assets/icons/github.svg)}
-.linkedin{--logo:url(assets/icons/linkedin.svg)}
 .creator-links a:hover{transform:scale(1.15)}
+.logo-icon,.icon-web{width:26px;height:26px}
