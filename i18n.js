@@ -91,3 +91,18 @@ lcol:'For colleagues', col:'Thank you for your support and teamwork this year. I
 ltea:'Someone who taught me', tea:'This year I want to thank you for everything you taught me. Your patience stays with me. May the new year give back what you give.',
 lins:'Someone who inspires me', ins:'The way you live and keep going inspires me. Thank you for showing me it can be done. May this year bring all you dream of.',
 lmot:'Someone who motivates me', mot:'Thank you for believing in me and encouraging me to take one more step. Your words helped me move forward. May someone cheer you on this year too.' });
+Object.assign(texts.es, {
+lrel:'Para un familiar', rel:'Gracias por estar en mi vida y por ese cariño que no necesita muchas palabras. Que este año te regale salud, calma y muchos motivos para sonreír. Te quiero.',
+lpar:'Para mi pareja', par:'Mi amor, gracias por otro año a tu lado, por los días bonitos y por sostenerme en los difíciles. Quiero seguir construyendo sueños contigo. ¡Feliz año nuevo!',
+lfar:'Para alguien que está lejos', far:'Aunque nos separen los kilómetros, hoy brindo por ti. Te echo de menos y te llevo conmigo. Ojalá este año nos regale un abrazo de verdad.',
+lsor:'Pedir perdón o reconciliarse', sor:'Antes de que empiece el año quiero pedirte perdón por el daño que pude causarte. Me importas. Si te apetece, me gustaría escucharte y volver a acercarnos, a tu ritmo.' });
+Object.assign(texts.fr, {
+lrel:'Pour un proche de la famille', rel:'Merci d’être dans ma vie et pour cette tendresse qui n’a pas besoin de grands mots. Que cette année t’apporte la santé, le calme et mille raisons de sourire. Je t’aime.',
+lpar:'Pour mon amour', par:'Mon amour, merci pour une année de plus à tes côtés, pour les beaux jours et pour ton soutien dans les moments difficiles. Je veux continuer à rêver avec toi. Bonne année !',
+lfar:'Pour quelqu’un qui est loin', far:'Malgré les kilomètres, aujourd’hui je trinque à toi. Tu me manques et je t’emporte avec moi. J’espère que cette année nous offrira une vraie étreinte.',
+lsor:'Demander pardon', sor:'Avant que l’année commence, je veux te demander pardon pour le mal que j’ai pu te faire. Tu comptes pour moi. Si tu le souhaites, j’aimerais t’écouter et me rapprocher de toi, à ton rythme.' });
+Object.assign(texts.en, {
+lrel:'For a relative', rel:'Thank you for being in my life and for a love that needs few words. May this year bring you health, calm and many reasons to smile. I love you.',
+lpar:'For my partner', par:'My love, thank you for another year by your side, for the lovely days and for holding me through the hard ones. I want to keep dreaming with you. Happy New Year!',
+lfar:'For someone far away', far:'Even with miles between us, today I raise a glass to you. I miss you and carry you with me. I hope this year brings us a real hug.',
+lsor:'To apologise or make peace', sor:'Before the year begins, I want to say sorry for any hurt I caused. You matter to me. If you would like to, I want to listen and grow close again, at your pace.' });
